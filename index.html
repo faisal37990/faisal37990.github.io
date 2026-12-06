@@ -96,6 +96,26 @@
         </article>
 
         <article class="card">
+          <div class="card-tag">Forward Deployed Eng · MCP Gateway</div>
+          <h3>fde-mcp-gateway-kit</h3>
+          <p>Zero-dependency MCP security &amp; resilience toolkit (<code>fdemcp</code>) with deny-wins wildcard RBAC, secret redaction, CLOSED/OPEN/HALF_OPEN circuit breakers, HMAC-SHA256 webhooks, and P95 SLO telemetry.</p>
+          <div class="card-footer">
+            <span>Python · MCP · RBAC</span>
+            <a href="https://github.com/faisal37990/fde-mcp-gateway-kit" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Field Guide · Architecture Patterns</div>
+          <h3>awesome-terminalbench-eval-patterns</h3>
+          <p>Curated engineering pattern handbook for TerminalBench 3–5, CompactBench, zero-network Harbor sandboxing, worst-ratio diagnostics, and long-horizon Data Engineering benchmarks.</p>
+          <div class="card-footer">
+            <span>Architecture · Mermaid · Checklists</span>
+            <a href="https://github.com/faisal37990/awesome-terminalbench-eval-patterns" target="_blank" rel="noreferrer">View Guide &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
           <div class="card-tag">Live Web App · Forward Deployed Eng</div>
           <h3>pipeline-diagnostic-studio</h3>
           <p>Client-side interactive diagnostic studio that parses orchestrator logs, detects BigQuery/Snowflake schema drift, masks PII automatically, and generates SQL/Python remediation patches.</p>
@@ -175,6 +195,36 @@
           <p>Production SQL template auditing partition skew, slot utilization, and pre-flight byte scan caps across enterprise marts.</p>
           <a href="https://gist.github.com/faisal37990/8558da5fb8f3347e569c14f684e5caf6" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
         </article>
+        <article class="gist-card">
+          <h4>Zero-Network Harbor Sandbox Runner</h4>
+          <p>Hardened bash launcher enforcing <code>--network none</code>, 1-CPU/2 GiB caps, read-only rootfs, and UID 1001 solver isolation.</p>
+          <a href="https://gist.github.com/faisal37990/e9a52e65d324bb1e0831f4527f4b998a" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
+        <article class="gist-card">
+          <h4>Debezium CDC to BigQuery SCD2 Merge</h4>
+          <p>Idempotent BigQuery MERGE handling out-of-order LSNs, late arrivals, and soft deletes on partitioned/clustered dimensions.</p>
+          <a href="https://gist.github.com/faisal37990/d1d2050323a3a14c7f8591965bedf851" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
+        <article class="gist-card">
+          <h4>MCP Tool Policy &amp; Circuit Breaker Guard</h4>
+          <p>Zero-dependency Python RBAC router and failure circuit breaker for production Forward Deployed Engineer MCP integrations.</p>
+          <a href="https://gist.github.com/faisal37990/74b88259bdcbeb186119433dd1773f01" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="oss" class="section">
+      <div class="section-header">
+        <h2>Upstream Open-Source Contributions</h2>
+        <p>Verified fixes and regression tests submitted to core AI evaluation frameworks.</p>
+      </div>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">harbor-framework/harbor · PR #4666 (Fixes #4657)</div>
+          <h3>Terminate Lingering Docker Container Processes on Agent Timeout / Cancellation</h3>
+          <p>Fixed both buffered host subprocess cancellation and container-side Linux process-tree termination (via per-exec <code>_HARBOR_EXEC_ID</code> tracking in <code>/proc</code>) so timed-out agents cannot overlap or mutate workspaces while verifiers grade (254 unit tests passing).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/harbor-framework/harbor/pull/4666" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
       </div>
     </section>
 
