@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Apache Iceberg Internals: Fixing Eager-Delete purge_table &amp; Manifest Bloat in PyIceberg — Faisal Sharif</title>
+  <meta name="description" content="Deep dive into two upstream Apache Iceberg (PyIceberg) fixes: idempotent purge_table with missing manifests (#4630, Maintainer Approved) and preventing unbounded deleted-only manifest growth in _OverwriteFiles (#4631)." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · Apache Iceberg &amp; Lakehouse Internals · Dec 2026</div>
+      <h1>Apache Iceberg Internals: Fixing Eager-Delete <code>purge_table</code> &amp; Manifest Bloat in PyIceberg</h1>
+      <p class="subtitle">Two subtle metadata-layer failure modes in production Apache Iceberg lakehouses—and the surgical upstream fixes shipped in <code>apache/iceberg-python#4630</code> (Maintainer Approved) and <code>apache/iceberg-python#4631</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Bug #1: <code>purge_table()</code> Crashing on Partially Cleaned Metadata (PR #4630)</h2>
+    <p>Apache Iceberg's <code>Catalog.purge_table()</code> docstring explicitly promises idempotency over missing storage files: <em>"If a file is not found, it will be ignored."</em> Yet in real S3/GCS lakehouses—especially after interrupted purges, concurrent snapshot expiration, or external lifecycle rules—<code>MetastoreCatalog.purge_table()</code> crashed immediately with <code>FileNotFoundError</code> whenever a snapshot's <code>manifest_list</code> or any referenced <code>manifest_path</code> was already absent.</p>
+    <p>Why? Because <code>delete_data_files()</code> called <code>snapshot.manifests(io)</code> and <code>manifest.fetch_manifest_entry(io)</code> directly without catching <code>FileNotFoundError</code>. One already-deleted manifest aborted the entire table purge, leaking every remaining Parquet data file, manifest, and metadata JSON in object storage.</p>
+    <pre class="code-block"><code># Fix shipped in apache/iceberg-python#4630 (Maintainer Approved, 20/20 CI green):
+try:
+    manifests = snapshot.manifests(io)
+except FileNotFoundError:
+    logger.debug("Manifest list already deleted for snapshot %s; skipping", snapshot.snapshot_id)
+    continue
+
+for manifest in manifests:
+    try:
+        entries = manifest.fetch_manifest_entry(io, discard_deleted=False)
+    except FileNotFoundError:
+        logger.debug("Manifest %s already deleted; skipping", manifest.manifest_path)
+        continue
+    ...</code></pre>
+    <p>Crucially, non-<code>FileNotFoundError</code> errors (such as S3 <code>PermissionError</code> or transient network timeouts) still propagate unchanged so real operational failures are never silently swallowed.</p>
+
+    <h2>2. Bug #2: Unbounded Deleted-Only Manifest Growth in <code>_OverwriteFiles</code> (PR #4631)</h2>
+    <p>Every explicit overwrite (<code>tx.update_snapshot().overwrite()</code> with <code>delete_data_file()</code> + <code>append_data_file()</code>) writes two manifests: one for the newly added data file and one containing <code>DELETED</code> entries for the removed file. In Java Iceberg's <code>MergingSnapshotProducer.apply()</code>—and in PyIceberg's <code>_FastAppendFiles._existing_manifests()</code>—subsequent commits drop parent manifests that contain neither added nor existing live files.</p>
+    <p><code>_OverwriteFiles._existing_manifests()</code> lacked this filter. It called <code>manifest_file.fetch_manifest_entry(io, discard_deleted=True)</code> on every prior deleted-only manifest, got back zero matching deletes, took the <em>"intercept is empty"</em> branch, and copied the dead manifest forward forever. After 387 overwrites, a table with a single live Parquet file carried <strong>388 manifests</strong>—387 of them deleted-only—turning 3-second commits into 24-second S3 metadata storms.</p>
+    <pre class="code-block"><code># Fix shipped in apache/iceberg-python#4631:
+for manifest_file in snapshot.manifests(io=self._io):
+    if not (
+        manifest_file.has_added_files()
+        or manifest_file.has_existing_files()
+        or manifest_file.added_snapshot_id == self._snapshot_id
+    ):
+        continue</code></pre>
+    <ul>
+      <li><strong>Placed before partition pruning:</strong> Even a deleted-only manifest from an unrelated partition is dropped on the next overwrite, while untouched live partitions remain intact.</li>
+      <li><strong>Zero wasted Avro reads:</strong> Adding the same live-entry guard in <code>_OverwriteFiles._deleted_entries()</code> avoids opening deleted-only manifests from object storage at all.</li>
+      <li><strong>Iceberg v1 safe:</strong> <code>has_added_files()</code> and <code>has_existing_files()</code> return <code>True</code> when v1 manifests have <code>None</code> counts, ensuring no live v1 manifest is ever dropped.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/apache/iceberg-python/pull/4630" target="_blank" rel="noreferrer">PR #4630 (Approved) &rarr;</a>
+      <a class="btn-primary" href="https://github.com/apache/iceberg-python/pull/4631" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">PR #4631 (Manifest Bloat) &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
