@@ -41,7 +41,9 @@
     <pre class="code-block"><code># 1. Tag every Linux main-service exec with a unique marker:
 docker compose exec -e _HARBOR_EXEC_ID=&lt;uuid&gt; main bash -c "&lt;agent_cmd&gt;"
 
-# 2. On TimeoutError or CancelledError, run a bounded root cleanup:
+# 2. On TimeoutError or CancelledError, run bounded cleanup as the SAME exec user
+#    (omitting -u when using image default) so Linux /proc/&lt;pid&gt;/environ reads
+#    pass same-UID ptrace checks without requiring CAP_SYS_PTRACE:
 find_pids() {
   for f in /proc/[0-9]*/environ; do
     [ -r "$f" ] || continue
