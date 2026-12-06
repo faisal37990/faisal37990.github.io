@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>12 PRs</strong><span>Upstream OSS Across 9 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>13 PRs</strong><span>Upstream OSS Across 10 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>26 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -630,6 +630,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/dask-jobqueue-configurable-job-id-regexp.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Kubernetes Security · PR #982</div>
+          <h3>Cutting ~130 CRITICAL CVEs From <code>dask-kubernetes-operator</code></h3>
+          <p>Separating the <code>hatch-vcs</code> builder stage from a <code>python:3.12-slim</code> runtime stage to strip ImageMagick/libraw/mariadb CVEs cleanly (<code>dask/dask-kubernetes#982</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-kubernetes-operator-slim-cve-hardening.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -749,6 +759,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Allow Configuring <code>job_id_regexp</code> via Keyword Argument or <code>dask.config</code></h3>
           <p>Made HPC job-ID regex parsing configurable via <code>job_id_regexp</code>, <code>jobqueue.&lt;cluster&gt;.job-id-regexp</code> in <code>jobqueue.yaml</code>, and environment variables across all 8 cluster backends while preserving subclass defaults (<code>OARJob</code>, <code>HTCondorJob</code>).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-jobqueue/pull/707" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-kubernetes · PR #982 (Closes #973 · Kubernetes Operator Security)</div>
+          <h3>Use <code>python:3.12-slim</code> Runtime Stage to Eliminate ~130 CRITICAL CVEs</h3>
+          <p>Hardened <code>dask_kubernetes/operator/deployment/Dockerfile</code> by keeping <code>python:3.12 AS builder</code> for <code>hatch-vcs</code> while switching the final runtime stage to <code>python:3.12-slim</code> with <code>--no-cache-dir</code> and build-artifact cleanup.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-kubernetes/pull/982" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
