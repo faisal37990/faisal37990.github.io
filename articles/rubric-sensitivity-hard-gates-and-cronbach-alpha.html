@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Auditing 5-Axis LLM Evaluation Rubrics: Kendall's Tau, Collinearity &amp; Hard-Gate Bypasses — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://faisal37990.github.io/llm-eval-rubric-consistency-bench/">Live Rubric Studio</a> · <a href="https://github.com/faisal37990/llm-eval-rubric-consistency-bench">GitHub Repo</a></p>
+  <h1>Auditing 5-Axis LLM Evaluation Rubrics: Kendall's &tau;, Collinearity &amp; Hard-Gate Bypasses</h1>
+  <div class="meta">Faisal Sharif · AI Evaluation &amp; Rubric Engineering · December 2026</div>
+
+  <p>Weighted evaluation rubrics fail quietly when two criteria measure the same underlying trait (double-counting via collinearity) or when an additive weighted average lets an unsafe shortcut pass with <code>0.83</code> overall despite scoring <code>0.20</code> on sandbox isolation.</p>
+
+  <h2>Three Quantitative Pre-Deployment Rubric Gates (<a href="https://github.com/faisal37990/llm-eval-rubric-consistency-bench">rubricbench</a>)</h2>
+  <ol>
+    <li><strong>Weight-Perturbation Rank Stability (Kendall's &tau;):</strong> Perturb every criterion weight by &plusmn;20% and assert minimum rank correlation &ge;0.80 so leaderboard winners are not artifacts of arbitrary weight tuning.</li>
+    <li><strong>Hard-Gate vs. Additive Leakage:</strong> Flag any candidate clearing the weighted pass threshold while failing a mandatory correctness or security gate—forcing multiplicative/gating outcomes instead of compensatory averages.</li>
+    <li><strong>Cronbach's &alpha; &amp; Saturation:</strong> Verify internal consistency (&alpha; &ge;0.70), low ceiling saturation (&le;30%), and strong Oracle-vs-Shortcut separation (&ge;0.40) before shipping any benchmark to frontier post-training.</li>
+  </ol>
+</article>
+</body>
+</html>
