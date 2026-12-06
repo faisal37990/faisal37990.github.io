@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production MCP Gateways for Forward Deployed Engineers — Faisal Sharif</title>
+  <meta name="description" content="Reference architecture for enterprise Model Context Protocol (MCP) gateways: deny-wins wildcard RBAC, recursive secret redaction, constant-time HMAC-SHA256 webhook replay guards, and circuit-breaker failover." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · Forward Deployed Engineering &amp; MCP · Dec 2026</div>
+      <h1>Production MCP Gateways for Forward Deployed Engineers</h1>
+      <p class="subtitle">Moving Model Context Protocol (MCP) tool servers from local prototypes into regulated enterprise data stacks using deny-wins RBAC, recursive audit redaction, WebCrypto/HMAC-SHA256 replay protection, and circuit breakers.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Why Prototype MCP Servers Fail Enterprise Security Reviews</h2>
+    <p>Forward Deployed Engineers routinely connect LLM agents to production BigQuery warehouses, CRM APIs, and internal CI pipelines over MCP. In early prototypes, tool dispatchers forward JSON-RPC arguments directly to downstream APIs and log raw payloads to stdout. In production, three failure modes immediately block security sign-off:</p>
+    <ul>
+      <li><strong>Over-broad wildcard grants:</strong> Allowing <code>warehouse.*</code> unintentionally exposes destructive DDL tools like <code>warehouse.drop_table</code> or raw PII exports.</li>
+      <li><strong>Secret leakage in audit telemetry:</strong> Logging tool arguments dumps <code>api_key</code>, <code>authorization</code>, and nested <code>auth_token</code> fields into SIEM indices.</li>
+      <li><strong>Retry storms &amp; webhook replays:</strong> An upstream 503 outage triggers unbounded agent tool retries, while unsigned or replayed webhooks cause duplicate state mutations.</li>
+    </ul>
+
+    <h2>2. Deny-Wins Wildcard RBAC + Recursive Secret Redaction</h2>
+    <p>In <a href="https://github.com/faisal37990/fde-mcp-gateway-kit" target="_blank" rel="noreferrer"><code>fde-mcp-gateway-kit</code></a>, every incoming tool invocation is evaluated in deterministic order: <strong>explicit deny patterns always override allowlists</strong>, and nested argument maps are recursively redacted <em>before</em> writing audit records—even when a call is denied or raises an error.</p>
+    <pre class="code-block"><code>router = MCPPolicyRouter(
+    allowed_patterns=("warehouse.*", "docs.search"),
+    denied_patterns=("*.drop_*", "*.delete_*", "warehouse.raw_pii"),
+)
+# warehouse.query_metrics -> ALLOWED
+# warehouse.drop_table    -> DENIED (deny always wins)
+# Audit log stores {"api_key": "***REDACTED***", ...}</code></pre>
+
+    <h2>3. Constant-Time HMAC-SHA256 Webhooks &amp; Replay Windows</h2>
+    <p>When external systems trigger agent workflows over HTTP webhooks, signing <code>f"{timestamp}.{raw_payload}"</code> with <code>HMAC-SHA256</code>, comparing digests via <code>hmac.compare_digest</code>, enforcing a bounded timestamp skew window (e.g., ±300 seconds), and claiming each <code>event_id</code> in a TTL-bounded <code>IdempotencyStore</code> blocks forgery, timing side channels, and replay duplicates simultaneously.</p>
+
+    <h2>4. Per-Tool Circuit Breakers &amp; P95/P99 SLO Gates</h2>
+    <p>Wrapping each external connector in a per-tool <code>CLOSED &rarr; OPEN &rarr; HALF_OPEN</code> circuit breaker prevents a single degraded enterprise API from exhausting agent token budgets. Pairing the breaker with a <code>TelemetryCollector</code> computing P50/P95/P99 latencies and error rates turns MCP reliability into an enforceable CI/production SLO.</p>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/fde-mcp-gateway-kit/" target="_blank" rel="noreferrer">Try Live MCP Gateway Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/fde-mcp-gateway-kit" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
