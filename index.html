@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>50+</strong><span>Flagship Open-Source Kits</span></div>
-        <div class="kpi-card"><strong>37 PRs</strong><span>Upstream OSS Across 28 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>39 PRs</strong><span>Upstream OSS Across 30 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>51 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -1270,6 +1270,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/ai-ci-release-gates-wald-sprt-canaries-and-saturation.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="article-card">
+          <div class="article-meta">Zarr V3 · Data Catalogs · 30 OSS Repos</div>
+          <h3>30 Tier-1 Open-Source Repos: Zarr V3 <code>dimension_names</code> in <code>VirtualiZarr#1179</code> &amp; <code>intake-xarray#151</code></h3>
+          <p>Preserving Zarr V3 dimension names across axis-adding array ops and restoring catalog Jinja user-parameter evaluation in Intake v2.</p>
+          <div class="links">
+            <a href="articles/virtualizarr-dimension-names-and-intake-xarray-parameters.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1539,6 +1547,18 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>BUG: Remove <code>spatial_partitions</code> GeoSeries from <code>_meta.attrs</code> in <code>read_parquet</code></h4>
           <p>Copied <code>result._meta</code> and popped the internal <code>"spatial_partitions"</code> <code>GeoSeries</code> out of <code>meta.attrs</code> before <code>dd.from_graph()</code>, fixing <code>ValueError: The truth value of a Series is ambiguous</code> during <code>drop_duplicates()</code> and shuffles while preserving <code>result.spatial_partitions</code>.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/geopandas/dask-geopandas/pull/356" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">zarr-developers/VirtualiZarr · PR #1179 (Closes #1157 · 38th PR / 29th Tier-1 Repo · CI Green)</div>
+          <h4>Update <code>dimension_names</code> in <code>stack</code>, <code>expand_dims</code> &amp; <code>broadcast_to</code> on <code>ManifestArray</code></h4>
+          <p>Inserted <code>None</code> for newly added axes in <code>stack()</code>/<code>expand_dims()</code>/<code>ma[None, :]</code> and prepended <code>None</code> in <code>broadcast_to()</code> while preserving surviving Zarr V3 dimension names (<code>pre-commit.ci</code> &amp; ReadTheDocs green).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/zarr-developers/VirtualiZarr/pull/1179" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">intake/intake-xarray · PR #151 (Closes #150 · 39th PR / 30th Tier-1 Repo Milestone!)</div>
+          <h4>Honor Catalog User Parameters &amp; <code>configure_new</code> Kwargs in <code>IntakeXarraySourceAdapter</code></h4>
+          <p>Inherited <code>IntakeXarraySourceAdapter</code> from <code>DictSerialiseMixin</code> and implemented <code>configure_new(**kwargs)</code> delegating through <code>self._entry(**kw)</code> so Jinja template parameters work across <code>NetCDFSource</code>, <code>ZarrSource</code>, and all xarray drivers.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/intake/intake-xarray/pull/151" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
