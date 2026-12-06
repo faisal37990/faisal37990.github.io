@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>49+</strong><span>Flagship Open-Source Kits</span></div>
-        <div class="kpi-card"><strong>34 PRs</strong><span>Upstream OSS Across 28 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>36 PRs</strong><span>Upstream OSS Across 28 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>50 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -1238,6 +1238,22 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/dask-cloudprovider-ecs-eventual-consistency-and-dask-cli.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="article-card">
+          <div class="article-meta">MCP Security · LLM Serving · Iceberg</div>
+          <h3>MCP OAuth 2.1 Confused-Deputy Audits, KV Prefix Caching &amp; Iceberg GC Safety</h3>
+          <p>Enforcing PKCE S256 &amp; RFC 8707 audience binding, modeling 4.96x RadixAttention TTFT speedup, and blocking unsafe Iceberg orphan deletes.</p>
+          <div class="links">
+            <a href="articles/mcp-oauth21-kv-prefix-cache-and-iceberg-gc-safety.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">AWS ECS · Pytest 8+ CI Hygiene</div>
+          <h3>Unblocking Pytest 8+ CI Collection &amp; Custom ECS Classes in <code>dask-cloudprovider#491/#492</code></h3>
+          <p>Moving <code>@pytest.mark.external</code> off nine fixtures across 5 provider suites and adding extensible <code>scheduler_class</code>/<code>worker_class</code> hooks.</p>
+          <div class="links">
+            <a href="articles/dask-cloudprovider-pytest8-fixture-marks-and-ci-hygiene.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1489,6 +1505,18 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Use <code>dask scheduler</code> &amp; <code>dask worker</code> Subcommands in ECS Tasks</h4>
           <p>Migrated ECS scheduler/worker container commands from removed hyphenated scripts to <code>["dask", "scheduler"]</code> and <code>["dask", "worker"]</code> while preserving <code>dask-cuda-worker</code> for GPU tasks and container override names.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-cloudprovider/pull/490" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-cloudprovider · PR #491 (Closes #484 · 35th Upstream PR)</div>
+          <h4>Allow Configuring Custom <code>scheduler_class</code> &amp; <code>worker_class</code> on <code>ECSCluster</code></h4>
+          <p>Exposed <code>scheduler_class = Scheduler</code> and <code>worker_class = Worker</code> as class defaults and optional constructor kwargs forwarded through <code>FargateCluster</code> so custom ECS task classes require zero subclass forks.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-cloudprovider/pull/491" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-cloudprovider · PR #492 (36th Upstream PR · Pytest 8+ CI Fix)</div>
+          <h4>Move <code>@pytest.mark.external</code> Off Fixtures for Pytest 8+ Compatibility</h4>
+          <p>Removed invalid <code>@pytest.mark.external</code> decorators from 9 <code>@pytest.fixture</code> definitions across 5 cloud provider test suites (AWS, DigitalOcean, Hetzner, Nebius, OpenStack) and applied them to consuming test functions to unblock pytest 8+ CI collection.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-cloudprovider/pull/492" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
