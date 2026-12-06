@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Partition-Weighted Distributed log_loss Across Mixed Dask Collections (dask/dask-ml#1032) — Faisal Sharif</title>
+  <meta name="description" content="Fixing blockwise alignment, lazy unknown-chunk broadcasting, and unequal-partition weighting in dask_ml.metrics.log_loss (dask/dask-ml PR #1032)." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Upstream OSS Deep Dive · Dask-ML · Dec 2026</div>
+      <h1>Lazy, Partition-Weighted <code>log_loss</code> for Mixed Dask Collections</h1>
+      <p class="subtitle">Why passing a <code>dask.dataframe.Series</code> alongside a <code>dask.array.Array</code> into <code>dask_ml.metrics.log_loss</code> crashed—and three subtle invariants fixed in <code>dask/dask-ml#1032</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Blockwise Alignment in <code>da.map_blocks</code></h2>
+    <p>In <a href="https://github.com/dask/dask-ml/issues/976" target="_blank" rel="noreferrer"><code>dask/dask-ml#976</code></a>, evaluating <code>log_loss(dd.Series, da.Array)</code> passed the <code>dd.Series</code> directly into <code>da.map_blocks()</code>. Because <code>map_blocks</code> only slices <code>da.Array</code> inputs per block, the entire computed Series was broadcast into every chunk of <code>y_pred</code>, crashing with <code>ValueError: Found input variables with inconsistent numbers of samples</code>.</p>
+
+    <h2>2. Three Subtle Pitfalls Fixed in <code>dask/dask-ml#1032</code></h2>
+    <ul>
+      <li><strong>Normalizing Collections via <code>.to_dask_array()</code>:</strong> Converting <code>dd.Series</code> and <code>dd.DataFrame</code> arguments (<code>y_true</code>, <code>y_pred</code>, <code>sample_weight</code>) lazily aligns partitions block-by-block.</li>
+      <li><strong>Unknown-Chunk 2D Expansion (<code>[:, None]</code> vs <code>.reshape(-1, 1)</code>):</strong> Calling <code>.reshape(-1, 1)</code> on an unknown-chunk array from <code>Series.to_dask_array()</code> fails with <code>ValueError: cannot convert float NaN to integer</code>. Using <code>[:, None]</code> keeps the graph 100% lazy.</li>
+      <li><strong>Exact Weighting Across Unequal Partitions:</strong> DataFrame partitions rarely have identical row counts (e.g., 5 rows split across 2 partitions yield chunks of 3 and 2). Averaging per-block means unweighted (<code>result.mean()</code>) drifted from <code>sklearn.metrics.log_loss</code>; weighting by per-block sample counts via <code>da.average(result, 0, weights=block_counts)</code> restores exact parity.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/dask/dask-ml/pull/1032" target="_blank" rel="noreferrer">View dask/dask-ml PR #1032 &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>

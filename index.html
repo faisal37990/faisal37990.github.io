@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>10 PRs</strong><span>Upstream OSS Across 7 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>11 PRs</strong><span>Upstream OSS Across 8 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>23 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -550,6 +550,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/multi-agent-handoff-cycles-and-token-amplification.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Dask-ML · PR #1032</div>
+          <h3>Lazy, Partition-Weighted <code>log_loss</code> for Mixed Dask Collections</h3>
+          <p>Fixing blockwise <code>dd.Series</code>/<code>da.Array</code> alignment, unknown-chunk 2D broadcasting, and unequal-partition weighting in <code>dask_ml.metrics.log_loss</code> (<code>dask/dask-ml#1032</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-ml-log-loss-mixed-collections.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -657,6 +667,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Avoid <code>RecursionError</code> in <code>_is_dumpable()</code> &amp; <code>_is_msgpack_serializable()</code> on Cyclic Objects</h3>
           <p>Replaced recursive container checks with an iterative DFS helper combining O(1) scalar fast paths, active-stack cycle rejection, and reference-retaining O(V+E) DAG memoization so self-referential objects raise <code>TypeError</code> cleanly in <code>log_event()</code> instead of blowing the recursion stack.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/distributed/pull/9432" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-ml · PR #1032 (Fixes #976 · NumFOCUS / Distributed ML Metrics)</div>
+          <h3>Fix <code>log_loss</code> for Mixed Dask Series/DataFrame/Array Inputs &amp; Unequal Partitions</h3>
+          <p>Normalized Dask Series/DataFrame inputs via <code>.to_dask_array()</code>, replaced <code>.reshape(-1, 1)</code> with lazy <code>[:, None]</code> for unknown chunks, weighted normalized per-block means by per-block sample counts, and re-enabled <code>test_log_loss</code> for scikit-learn &ge;1.6.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-ml/pull/1032" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
