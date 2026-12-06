@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Closing Asyncio Selector &amp; Uvicorn Teardown Race Windows in UK AISI Inspect AI — Faisal Sharif</title>
+  <meta name="description" content="How cancelled evaluation control servers leave stale selector file descriptors, answering sockets, and pinned ContextVars—and the four race windows closed in UKGovernmentBEIS/inspect_ai#7036." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · Asyncio &amp; Evaluation Runtimes · Dec 2026</div>
+      <h1>Closing Asyncio Selector &amp; Uvicorn Teardown Race Windows in Inspect AI</h1>
+      <p class="subtitle">Why cancelling an embedded uvicorn control server breaks the next evaluation on the same event loop and leaks eval logs—and the synchronous forced-teardown design shipped in <code>UKGovernmentBEIS/inspect_ai#7036</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Three Failure Modes When <code>stop()</code> Is Cancelled</h2>
+    <p>Embedded control servers share the evaluation's <code>asyncio</code> event loop (for example, inside notebooks or long-lived runner processes). When <code>ControlServer.stop()</code> is cancelled mid-drain—or exceeds its 5-second drain timeout—uvicorn's async <code>shutdown()</code> never runs to completion, triggering three compounding bugs:</p>
+    <ul>
+      <li><strong>Broken subsequent server:</strong> Closing the listening socket without unregistering its file descriptor from the loop's selector lets the OS reuse that exact FD number for the next server, which then never accepts connections.</li>
+      <li><strong>Leaked evaluation logs:</strong> The pending lifespan task, listener callbacks, and open transports pin the run's <code>ContextVars</code> (and through them the run queue and sample logs) in memory.</li>
+      <li><strong>Zombie requests mutating new runs:</strong> Open keep-alive connections continue delivering requests like <code>POST /keep</code> or <code>POST /release</code> to the process-wide FastAPI app after the server supposedly stopped.</li>
+    </ul>
+
+    <h2>2. Closing All Four Subtle Asyncio / Uvicorn Timing Windows</h2>
+    <p>A naive cleanup inside <code>stop()</code>'s <code>finally</code> block still leaves four subtle race windows between <code>asyncio</code> and <code>uvicorn</code>. In <a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7036" target="_blank" rel="noreferrer">PR #7036</a>, we closed all four deterministically:</p>
+    <pre class="code-block"><code># 1. Synchronous, idempotent force_shutdown() owned by PromptExitServer:
+self.should_exit = True
+self.force_exit = True
+self._shutdown_flag.closed = True
+for server in list(getattr(self, "servers", ())):
+    server.close()
+for sock in sockets or ():
+    fd = sock.fileno()
+    if fd != -1 and hasattr(self._loop, "remove_reader"):
+        self._loop.remove_reader(fd)  # covers cancel inside create_server()
+    sock.close()
+for task in list(self.server_state.tasks):
+    task.cancel()
+for conn in list(self.server_state.connections):
+    conn.transport.abort()  # immediate EOF even for queued/unstarted requests</code></pre>
+    <ul>
+      <li><strong>Window 1 — Cancel inside <code>loop.create_server()</code>:</strong> Unregistering via <code>loop.remove_reader(fd)</code> before <code>sock.close()</code> cleans the selector even when <code>self.servers</code> is still empty.</li>
+      <li><strong>Window 2 — Same-tick accepted connection:</strong> A zero-back-reference <code>_ShutdownFlag</code> checked at the top of <code>ControlHTTPProtocol.connection_made()</code> and <code>data_received()</code> aborts connections whose <code>call_soon</code> fires after teardown starts.</li>
+      <li><strong>Window 3 — Queued/unstarted request:</strong> Calling <code>transport.abort()</code> directly (instead of only <code>connection.shutdown()</code>, which merely clears keep-alive) guarantees immediate EOF instead of hanging clients.</li>
+      <li><strong>Window 4 — Python 3.11 <code>asyncio.wait_for</code> cancellation swallowing:</strong> Replacing <code>asyncio.wait_for(event.wait(), 1.0)</code> in <code>main_loop()</code> with a plain <code>Future</code> + <code>call_later</code> prevents cancelled tasks from falling through into uvicorn's unbounded graceful shutdown.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7036" target="_blank" rel="noreferrer">Read Upstream PR #7036 &rarr;</a>
+      <a class="btn-primary" href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">Also See PR #7033 (Docker Exec Cleanup) &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>

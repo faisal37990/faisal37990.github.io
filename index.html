@@ -313,10 +313,28 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
         <article class="card">
           <div class="card-tag">SQLMesh · Data Warehousing</div>
           <h3>Preventing False Destructive Drops on Snowflake Integer Synonyms</h3>
-          <p>How dialect-level <code>type_aliases</code> resolution in SQLMesh's <code>SchemaDiffer</code> fixes false forward-only drops on Snowflake integer synonyms (PR #6326).</p>
+          <p>How dialect-level <code>type_aliases</code> and <code>fixed_scale_types</code> in SQLMesh's <code>SchemaDiffer</code> fix false forward-only drops on Snowflake integer synonyms while blocking invalid scale alters (PR #6326).</p>
           <div class="card-footer">
             <span>Dec 2026 · 3 min read</span>
             <a href="articles/sqlmesh-snowflake-schema-diff.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-tag">RLVR · GRPO Post-Training</div>
+          <h3>Designing Anti-Hacking RLVR &amp; GRPO Post-Training Pipelines</h3>
+          <p>Multiplicative outcome gates, zero-variance GRPO group filtering, frontier curriculum banding, and 4-gram decontamination for verifiable RL.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/rlvr-grpo-verifiable-rewards.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-tag">UK AISI Inspect AI · Asyncio</div>
+          <h3>Closing Asyncio Selector &amp; Uvicorn Teardown Race Windows</h3>
+          <p>How synchronous fd-level selector unregistration, closed-latch HTTP protocols, and transport aborts fix cancelled control-server leaks (PR #7036).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/inspect-ai-control-server-shutdown.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>
@@ -392,9 +410,15 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p style="margin-top:0.5rem;"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
         <div class="tl-item">
+          <div class="tl-date">UKGovernmentBEIS/inspect_ai · PR #7036 (Fixes #6999 · Accepted Issue · Gate Passed)</div>
+          <h3>Force-Close Control Server Listeners, Transports &amp; Context on Cancelled/Timed-Out Stop</h3>
+          <p>Added synchronous, idempotent <code>PromptExitServer.force_shutdown()</code> with fd-level <code>loop.remove_reader()</code> cleanup, a zero-back-reference <code>_ShutdownFlag</code> protocol latch, <code>lifespan="off"</code>, and a cancellation-safe <code>main_loop()</code> waiter closing all four asyncio/uvicorn teardown race windows.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7036" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
           <div class="tl-date">SQLMesh/sqlmesh · PR #6326 (Closes #6281 · Linux Foundation)</div>
-          <h3>Treat Snowflake Integer Synonyms as <code>NUMBER(38, 0)</code> in <code>SchemaDiffer</code></h3>
-          <p>Added dialect-level <code>type_aliases</code> resolution to <code>SchemaDiffer</code> and mapped Snowflake's <code>INT</code>/<code>INTEGER</code>/<code>BIGINT</code>/<code>SMALLINT</code>/<code>TINYINT</code>/<code>BYTEINT</code> to <code>NUMBER(38, 0)</code>, eliminating false destructive drops on forward-only models while preserving widening/narrowing semantics.</p>
+          <h3>Treat Snowflake Integer Synonyms as <code>NUMBER(38, 0)</code> &amp; Guard In-Place Scale Alters</h3>
+          <p>Added dialect-level <code>type_aliases</code>, default-parameter equivalence, and <code>fixed_scale_types</code> to <code>SchemaDiffer</code>, eliminating false destructive drops on Snowflake integer synonyms while preventing invalid in-place scale alterations (Snowflake error <code>040052</code>).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/SQLMesh/sqlmesh/pull/6326" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>

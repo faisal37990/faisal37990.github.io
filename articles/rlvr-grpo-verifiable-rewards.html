@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Designing Anti-Hacking RLVR &amp; GRPO Post-Training Pipelines — Faisal Sharif</title>
+  <meta name="description" content="How multiplicative outcome verification, GRPO group-advantage normalization, frontier curriculum banding, and 4-gram decontamination eliminate reward hacking in RLVR post-training." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · RLVR &amp; GRPO Post-Training · Dec 2026</div>
+      <h1>Designing Anti-Hacking RLVR &amp; GRPO Post-Training Pipelines</h1>
+      <p class="subtitle">Why additive rubric weights invite reward hacking in Reinforcement Learning with Verifiable Rewards—and how multiplicative outcome gating, zero-variance group filtering, and 4-gram decontamination stabilize GRPO training.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Why Additive Rubrics Fail Under RL Optimization</h2>
+    <p>In supervised evaluation, a weighted sum like <code>0.4 * format + 0.6 * correctness</code> looks benign. Under Group Relative Policy Optimization (GRPO), however, a policy quickly discovers that emitting perfectly formatted garbage reliably earns <code>0.40</code> without solving the underlying coupled physics or data-engineering problem.</p>
+    <p>In <a href="https://github.com/faisal37990/rlvr-reward-pipeline" target="_blank" rel="noreferrer"><code>rlvr-reward-pipeline</code></a>, every rollout reward uses a <strong>multiplicative hard outcome gate</strong>: if deterministic test verification, schema integrity, or sandbox isolation fails, the total reward collapses strictly to <code>0.0</code>, regardless of formatting or reasoning verbosity.</p>
+
+    <h2>2. GRPO Group-Advantage Normalization &amp; Degenerate Group Filtering</h2>
+    <p>Given a group of <code>G</code> rollouts for prompt <code>q</code> with verified rewards <code>r_1, ..., r_G</code>, GRPO computes normalized group advantages:</p>
+    <pre class="code-block"><code>mu  = sum(rewards) / len(rewards)
+std = (sum((r - mu) ** 2 for r in rewards) / len(rewards)) ** 0.5
+advantages = [(r - mu) / (std + eps) for r in rewards]</code></pre>
+    <ul>
+      <li><strong>Zero-variance groups carry zero gradient signal:</strong> Prompts where all <code>G</code> rollouts pass (<code>pass_rate = 1.0</code>, too easy) or all fail (<code>pass_rate = 0.0</code>, outside current frontier reach) are filtered out of gradient steps and routed into curriculum bands.</li>
+      <li><strong>Frontier curriculum banding:</strong> Tasks in the sweet spot (<code>0.15 &le; pass_rate &le; 0.70</code>) receive priority sampling for GRPO updates, while <code>0.0</code> tasks feed targeted SFT/DPO cold-start traces.</li>
+      <li><strong>4-gram benchmark decontamination:</strong> Before any prompt enters a training batch, normalized 4-gram Jaccard/containment checks flag leakage against held-out TerminalBench and STEM evaluation suites.</li>
+    </ul>
+
+    <h2>3. Verifying Anti-Hacking Guarantees Before Training</h2>
+    <p>Every RLVR environment must clear a four-way control gate before generating training trajectories: <code>NOP = 0</code>, deterministic byte-identical <code>Oracle = 1</code>, an independent re-implementation <code>= 1</code>, and shortcut/format-only perturbations <code>= 0</code>. Combining verifiable environments with clean GRPO advantage filtering eliminates reward collapse and cuts wasted GPU rollout cycles.</p>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/rlvr-reward-pipeline/" target="_blank" rel="noreferrer">Launch RLVR &amp; GRPO Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/rlvr-reward-pipeline" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
