@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LLM Post-Training Quantization: NF4 vs FP8, SmoothQuant W8A8 Outlier Migration &amp; AWQ Salient Scaling — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/faisal37990/llm-quantization-accuracy-bench">quantbench (v1.1.0)</a> · <a href="https://faisal37990.github.io/llm-quantization-accuracy-bench/">Live Studio #46</a> · <a href="https://gist.github.com/faisal37990/7008690542493c3556a419edc1fec79a">Gist #67</a></p>
+  <h1>LLM Post-Training Quantization: NF4 vs FP8, SmoothQuant W8A8 Outlier Migration &amp; AWQ Salient Scaling</h1>
+  <div class="meta">Faisal Sharif · LLM Inference, GPU Systems &amp; Quantization · December 2026</div>
+
+  <p>Compressing a 70B-parameter LLM from 140 GB (BF16) onto a single 48 GB GPU requires 4-bit weights, yet naive uniform INT4 quantization destroys downstream reasoning unless we match the codebook to Gaussian weight statistics and protect emergent activation outlier channels.</p>
+
+  <h2>1. Information-Theoretic Codebooks: NF4 vs Uniform INT4 vs FP8-E4M3</h2>
+  <p>In <a href="https://github.com/faisal37990/llm-quantization-accuracy-bench"><code>quantbench</code></a>, evaluating exact block-wise SQNR (`group_size=128`) on Gaussian transformer weights confirms the clean hierarchy: <code>INT8-sym &gt; FP8-E4M3 &gt; NF4 &gt; INT4-sym</code>, with QLoRA's 16-level NormalFloat4 codebook delivering 3.88x compression vs FP16 while outperforming uniform INT4 in every group.</p>
+
+  <h2>2. SmoothQuant W8A8 &amp; AWQ W4A16 Salient-Channel Protection</h2>
+  <pre><code># SmoothQuant (W8A8): migrate activation outliers into weights
+s_j = max(|X_j|)^alpha / max(|W_j|)^(1 - alpha)
+Y = (X @ diag(s)^-1) @ (diag(s) @ W)  # exact FP32 identity, +8.87 to +12 dB W8A8 SQNR
+
+# AWQ (W4A16): grid-search salient-channel scaling s_j = mean(|X_j|)^alpha
+# Protects top ~1% high-activation weight channels from 4-bit rounding noise</code></pre>
+  <p>Explore the live Pareto frontier (HBM footprint vs perplexity delta across 7 formats) in <a href="https://faisal37990.github.io/llm-quantization-accuracy-bench/">Live Studio #46</a> or run <code>quantbench smoothquant</code> and <code>quantbench pareto</code> locally.</p>
+</article>
+</body>
+</html>

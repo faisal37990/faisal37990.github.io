@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Retrying Transient S3 Checksum Mismatches in AWS s3transfer#438 — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/boto/s3transfer/pull/438">Upstream PR #438 (boto/s3transfer)</a> · <a href="https://gist.github.com/faisal37990/bfceafe0f305e0fdb3ea062a15006486">Gist #68</a></p>
+  <h1>Retrying Transient S3 Checksum Mismatches in AWS <code>boto/s3transfer#438</code></h1>
+  <div class="meta">Faisal Sharif · Cloud Lakehouse Storage, AWS S3 &amp; Data Engineering · December 2026</div>
+
+  <p>Modern ML checkpoint loaders and Apache Iceberg / Parquet table scans rely on <code>boto3</code> and <code>s3transfer</code> to stream multi-gigabyte objects with end-to-end CRC32/SHA256 flexible checksum validation. When a transient NIC or network bit-flip triggers <code>botocore.exceptions.FlexibleChecksumError</code> at EOF of a response stream, <code>botocore</code> cannot retry it because headers already succeeded—and until now, <code>s3transfer</code> aborted the entire download immediately instead of retrying the range.</p>
+
+  <h2>1. Unified Fix Across Both Thread-Pool &amp; Process-Pool Downloaders</h2>
+  <pre><code>S3_RETRYABLE_DOWNLOAD_ERRORS = (
+    socket.timeout,
+    SOCKET_ERROR,
+    ReadTimeoutError,
+    IncompleteReadError,
+    ResponseStreamingError,
+    FlexibleChecksumError,
+)</code></pre>
+  <p>Because both <code>GetObjectTask</code> / <code>ImmediatelyWriteIOGetObjectTask</code> (in <code>s3transfer/download.py</code>) and <code>GetObjectWorker</code> (in <code>s3transfer/processpool.py</code>) catch <code>S3_RETRYABLE_DOWNLOAD_ERRORS</code>, adding <code>FlexibleChecksumError</code> cleanly retries transient checksum mismatches from <code>start_index</code> while resetting progress callbacks and failing with <code>RetriesExceededError</code> once <code>num_download_attempts</code> is exhausted.</p>
+
+  <h2>2. Verification Across Unit, Functional &amp; Process-Pool Suites</h2>
+  <p>In <a href="https://github.com/boto/s3transfer/pull/438">boto/s3transfer#438</a> (addressing <a href="https://github.com/boto/s3transfer/issues/333">#333</a>), we added mid-stream retry and retry-exhaustion unit tests, single-part + ranged functional tests, and process-pool worker tests—passing 275 tests and <code>ruff check</code> / <code>ruff format</code> cleanly against <code>develop</code>.</p>
+</article>
+</body>
+</html>

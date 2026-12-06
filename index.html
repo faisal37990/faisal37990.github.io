@@ -32,9 +32,9 @@
         <a href="https://faisal37990.github.io/pipeline-diagnostic-studio/" target="_blank" rel="noreferrer" class="btn-secondary">Launch Live Diagnostic Studio</a>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>28 PRs</strong><span>Upstream OSS Across 24 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>45 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>47+</strong><span>Flagship Open-Source Kits</span></div>
+        <div class="kpi-card"><strong>31 PRs</strong><span>Upstream OSS Across 26 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>48 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -471,6 +471,36 @@
           <div class="links">
             <a href="https://faisal37990.github.io/gpu-moe-routing-capacity-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/gpu-moe-routing-capacity-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">LLM Quantization · Live Studio</div>
+          <h3>llm-quantization-accuracy-bench</h3>
+          <p>Deterministic PTQ benchmark (<code>quantbench v1.1.0</code>) comparing QLoRA NF4, INT4-g128, FP8-E4M3 SQNR, SmoothQuant W8A8 outlier migration, AWQ salient-channel W4A16 scaling, and 70B HBM Pareto selection.</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/llm-quantization-accuracy-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/llm-quantization-accuracy-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Computer-Use Agents · Live Studio</div>
+          <h3>ai-agent-browser-computer-use-eval-bench</h3>
+          <p>OSWorld/WebArena evaluation toolkit (<code>guibench v1.1.0</code>) diagnosing 2x Retina DPR coordinate mismatches, period-p action-loop livelocks, destructive-action safety violations, DOM/a11y goal predicates, and <code>pass@k</code> vs <code>pass^k</code> reliability gaps.</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/ai-agent-browser-computer-use-eval-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/ai-agent-browser-computer-use-eval-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Kafka &amp; Flink · Live Studio</div>
+          <h3>streaming-kafka-flink-watermark-bench</h3>
+          <p>Streaming data engineering kit (<code>streamops v1.1.0</code>) modeling bounded-out-of-orderness watermarks, allowed-lateness side-outputs, event-time session window merging, RocksDB checkpoint backpressure, and 2PC EOS vs idempotent upsert latency.</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/streaming-kafka-flink-watermark-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/streaming-kafka-flink-watermark-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
           </div>
         </article>
 
@@ -1116,6 +1146,46 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/dask-gateway-atexit-sync-dns-fallback.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="article-card">
+          <div class="article-meta">LLM Inference · Quantization</div>
+          <h3>LLM Post-Training Quantization: NF4 vs FP8, SmoothQuant W8A8 &amp; AWQ Salient Scaling</h3>
+          <p>Quantifying exact QLoRA NF4 vs INT4-g128 vs FP8-E4M3 SQNR, SmoothQuant activation-to-weight outlier migration, and AWQ W4A16 salient-channel grid search.</p>
+          <div class="links">
+            <a href="articles/llm-quantization-nf4-fp8-and-smoothquant.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">AWS S3 · Cloud Storage</div>
+          <h3>Retrying Transient S3 Checksum Mismatches in AWS <code>boto/s3transfer#438</code></h3>
+          <p>Adding <code>FlexibleChecksumError</code> to <code>S3_RETRYABLE_DOWNLOAD_ERRORS</code> across both <code>TransferManager</code> and <code>ProcessPoolDownloader</code>.</p>
+          <div class="links">
+            <a href="articles/s3transfer-flexible-checksum-error-download-retries.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">Computer-Use AI · Evaluation</div>
+          <h3>Evaluating Computer-Use Agents: Retina DPR Bugs, Action Loops &amp; <code>pass@k</code> vs <code>pass^k</code></h3>
+          <p>Separating 2x HiDPI coordinate harness bugs from true vision grounding errors, catching period-p livelocks, and measuring multi-trial reliability gaps.</p>
+          <div class="links">
+            <a href="articles/computer-use-agent-eval-retina-dpr-and-livelocks.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">Streaming Data · Kafka &amp; Flink</div>
+          <h3>Kafka &amp; Flink Watermarks, RocksDB Checkpoint Backpressure &amp; 2PC EOS Latency</h3>
+          <p>Modeling out-of-order late-event drop rates, session window coalescing, unaligned checkpoint relief, and 150x visibility latency gains via keyed idempotent upserts.</p>
+          <div class="links">
+            <a href="articles/streaming-kafka-flink-watermarks-and-rocksdb-backpressure.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">Distributed Geospatial · Dask-Expr</div>
+          <h3>Fixing <code>dask-expr</code> Graph Key Desync in <code>to_feather</code> &amp; Multi-Column <code>dissolve</code></h3>
+          <p>Root-causing literal tuple partition arguments in <code>dask-geopandas#355</code> via <code>df.optimize()</code> and enabling list-based <code>dissolve()</code> in <code>#354</code>.</p>
+          <div class="links">
+            <a href="articles/dask-geopandas-expr-optimize-and-multi-column-dissolve.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1319,6 +1389,36 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Re-export <code>cbuffer_sizes</code> &amp; <code>cbuffer_metainfo</code> in <code>numcodecs.blosc</code></h4>
           <p>Restored public backwards-compatibility aliases in <code>src/numcodecs/blosc.pyx</code> with regression tests and release notes so <code>zarr-python</code> v2 imports cleanly on <code>numcodecs 0.16+</code>.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/zarr-developers/numcodecs/pull/927" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Unidata/cftime · PR #447 (Closes #349 · 27th PR / 23rd Tier-1 Repo)</div>
+          <h4>Add PEP 561 Type Stubs (<code>py.typed</code> &amp; <code>_cftime.pyi</code>) Verified With <code>mypy.stubtest</code></h4>
+          <p>Authored complete PEP 561 type stubs for Cython extension <code>cftime._cftime</code> with positional-only C-slot dunders, scalar/array overloads, wheel packaging, and <code>test_typing.py</code> (0 <code>mypy --strict</code> / <code>stubtest</code> mismatches; 2,573 pytest checks passing).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/Unidata/cftime/pull/447" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-gateway · PR #954 (Closes #930 · 28th PR / 24th Tier-1 Repo)</div>
+          <h4>Fall Back to Synchronous DNS Resolver on CPython Executor Shutdown</h4>
+          <p>Added cookie-preserving <code>_SyncResolver</code> using synchronous <code>socket.getaddrinfo</code> inside <code>Gateway._request()</code> so <code>atexit</code> cluster cleanup still sends HTTP <code>DELETE</code> after CPython shuts down thread-pool executors.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-gateway/pull/954" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">boto/s3transfer · PR #438 (Addresses #333 · 29th PR / 25th Tier-1 Repo Milestone)</div>
+          <h4>Retry <code>FlexibleChecksumError</code> on S3 Downloads</h4>
+          <p>Added <code>botocore.exceptions.FlexibleChecksumError</code> to <code>S3_RETRYABLE_DOWNLOAD_ERRORS</code> covering both <code>TransferManager</code> and <code>ProcessPoolDownloader</code> with unit, functional, and process-pool regression tests (275 tests + <code>ruff</code> clean).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/boto/s3transfer/pull/438" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">geopandas/dask-geopandas · PR #354 (Closes #304 · 30th PR / 26th Tier-1 Repo)</div>
+          <h4>Support List of Columns in <code>GeoDataFrame.dissolve(by=[...])</code></h4>
+          <p>Unpacked list-valued <code>by</code> before <code>self.columns.drop(drop)</code> in <code>dask_geopandas.expr.GeoDataFrame.dissolve</code>, eliminating <code>TypeError: unhashable type: 'list'</code> and restoring parity with <code>geopandas.GeoDataFrame.dissolve</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/geopandas/dask-geopandas/pull/354" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">geopandas/dask-geopandas · PR #355 (Closes #325 · 31st Upstream PR)</div>
+          <h4>Optimize <code>dask-expr</code> DataFrame Before Constructing <code>to_feather</code> Graph</h4>
+          <p>Called <code>df = df.optimize()</code> before creating partition write tasks in <code>dask_geopandas.io.arrow.to_feather</code> so <code>(df._name, d)</code> aligns with materialized graph keys on <code>dd.concat</code> and <code>write_index=False</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/geopandas/dask-geopandas/pull/355" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>

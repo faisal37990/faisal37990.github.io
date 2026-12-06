@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixing dask-expr Graph Key Desync in to_feather &amp; Multi-Column dissolve in dask-geopandas — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/geopandas/dask-geopandas/pull/354">PR #354 (Multi-Column dissolve)</a> · <a href="https://github.com/geopandas/dask-geopandas/pull/355">PR #355 (to_feather dask-expr fix)</a></p>
+  <h1>Fixing <code>dask-expr</code> Graph Key Desync in <code>to_feather</code> &amp; Multi-Column <code>dissolve</code> in <code>dask-geopandas</code></h1>
+  <div class="meta">Faisal Sharif · Distributed Geospatial Computing, Dask &amp; Apache Arrow · December 2026</div>
+
+  <p>Migrating distributed geospatial pipelines onto Dask's query-optimizing <code>dask-expr</code> engine exposes subtle graph-construction bugs when custom IO writers reference raw expression names directly.</p>
+
+  <h2>1. Why <code>dd.concat(dfs).to_feather(...)</code> Passed Literal Tuples (<code>#355</code>)</h2>
+  <p>When <code>to_feather</code> built partition tasks using <code>(df._name, d)</code> and wrapped them in <code>HighLevelGraph.from_collections(name, dsk, dependencies=[df])</code>, <code>df.__dask_graph__()</code> materialized the <em>optimized</em> expression graph (whose name changed during optimization). Because <code>(df._name, d)</code> was absent from the materialized graph, Dask passed the literal tuple <code>('concat-...', 0)</code> into <code>FeatherDatasetEngine.write_partition</code>, crashing with <code>ValueError: Writing to Parquet/Feather only supports IO with DataFrames</code>. Calling <code>df = df.optimize()</code> after optional <code>reset_index(drop=True)</code> aligns partition references identically to <code>dask.dataframe.io.orc.to_orc</code>.</p>
+
+  <h2>2. Supporting Multi-Column <code>GeoDataFrame.dissolve(["col1", "col2"])</code> (<code>#354</code>)</h2>
+  <pre><code>if by is None:
+    by = lambda x: 0
+    drop = [self.geometry.name]
+elif isinstance(by, list):
+    drop = [*by, self.geometry.name]
+else:
+    drop = [by, self.geometry.name]</code></pre>
+  <p>Unpacking list-valued <code>by</code> prevents <code>TypeError: unhashable type: 'list'</code> inside <code>self.columns.drop(drop)</code>, restoring full parity with <code>geopandas.GeoDataFrame.dissolve</code>.</p>
+</article>
+</body>
+</html>
