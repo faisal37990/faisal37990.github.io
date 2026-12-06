@@ -130,6 +130,51 @@
           <div class="lab-output">Pass@k Score: <strong id="passk-result">0.2000</strong></div>
           <p class="lab-note">Formula: <code>1 - C(n - c, k) / C(n, k)</code>. A task clears the frontier stumping gate when <code>c = 0</code> across all baseline model trials.</p>
         </div>
+
+        <div class="lab-panel lab-panel-wide">
+          <h3>CompactBench Live Simulator: Log Deduplication &amp; StreamingLLM KV-Cache</h3>
+          <textarea id="cb-input" class="lab-textarea" aria-label="Agent trajectory or CI log input">[2026-12-06 10:01:02] INFO worker=node-01 batch=412 latency_ms=14.2 status=OK
+[2026-12-06 10:01:03] INFO worker=node-02 batch=413 latency_ms=15.1 status=OK
+[2026-12-06 10:01:04] INFO worker=node-03 batch=414 latency_ms=14.8 status=OK
+[2026-12-06 10:01:05] WARN retry=1 endpoint=/v1/eval timeout_sec=180
+[2026-12-06 10:01:06] ERROR verifier_ratio=142.5x expected=0.0025 observed=0.35625
+[2026-12-06 10:01:07] INFO worker=node-04 batch=415 latency_ms=14.9 status=OK</textarea>
+          <div class="cb-controls">
+            <div class="input-row" style="margin-bottom:0;"><label for="cb-sink">Attention Sinks</label><input type="number" id="cb-sink" min="1" max="16" value="2" /></div>
+            <div class="input-row" style="margin-bottom:0;"><label for="cb-win">Sliding Window</label><input type="number" id="cb-win" min="4" max="256" value="24" /></div>
+          </div>
+          <div class="cb-metrics">
+            <div class="cb-metric-box"><span>Compression Ratio</span><strong id="cb-ratio">0.00x</strong></div>
+            <div class="cb-metric-box"><span>Unique Templates</span><strong id="cb-templates">0</strong></div>
+            <div class="cb-metric-box"><span>Critical Line Recall</span><strong id="cb-recall">100%</strong></div>
+            <div class="cb-metric-box"><span>KV Tokens Kept / Evicted</span><strong id="cb-kv">0 / 0</strong></div>
+          </div>
+          <pre id="cb-preview" class="cb-preview"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="gists" class="section">
+      <div class="section-header">
+        <h2>Public Engineering Gists &amp; Reference Patterns</h2>
+        <p>Copy-pasteable verification harnesses, context-compaction audits, and BigQuery FinOps SQL templates.</p>
+      </div>
+      <div class="gist-grid">
+        <article class="gist-card">
+          <h4>Worst-Ratio VERIFIER_DIAGNOSTIC Harness</h4>
+          <p>Deterministic tolerance checker surfacing both first and worst-ratio failures with actionable tail logs for TerminalBench 5.</p>
+          <a href="https://gist.github.com/faisal37990/57eccb2e85fb705da32119b10840b5f7" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
+        <article class="gist-card">
+          <h4>CompactBench Fidelity &amp; Anchor Audit</h4>
+          <p>Zero-dependency Python gate measuring fact-recall, numeric-anchor retention, and token compression efficiency.</p>
+          <a href="https://gist.github.com/faisal37990/078874d194f7278b58dfa4e04f0c485a" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
+        <article class="gist-card">
+          <h4>BigQuery FinOps Slot &amp; Dry-Run Guard</h4>
+          <p>Production SQL template auditing partition skew, slot utilization, and pre-flight byte scan caps across enterprise marts.</p>
+          <a href="https://gist.github.com/faisal37990/8558da5fb8f3347e569c14f684e5caf6" target="_blank" rel="noreferrer">Open Gist &rarr;</a>
+        </article>
       </div>
     </section>
 

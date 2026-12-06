@@ -144,6 +144,67 @@ h1 span { color: var(--accent); }
 }
 .lab-output strong { color: var(--accent2); font-size: 1.25rem; }
 .lab-note { margin-top: 0.85rem; font-size: 0.84rem; color: var(--muted); }
+.lab-panel-wide { grid-column: 1 / -1; }
+.lab-textarea {
+  width: 100%;
+  min-height: 92px;
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.85rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.85rem;
+  margin-bottom: 0.85rem;
+  resize: vertical;
+}
+.cb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.cb-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+.cb-metric-box {
+  background: rgba(56, 189, 248, 0.08);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  padding: 0.65rem 0.8rem;
+}
+.cb-metric-box span { display: block; font-size: 0.76rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.cb-metric-box strong { font-size: 1.15rem; color: var(--accent2); }
+.cb-preview {
+  margin-top: 0.85rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.8rem;
+  color: #cbd5e1;
+  white-space: pre-wrap;
+  max-height: 150px;
+  overflow-y: auto;
+}
+.gist-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; }
+.gist-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.15rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+.gist-card h4 { font-size: 1rem; color: var(--text); }
+.gist-card p { font-size: 0.87rem; color: var(--muted); }
 .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
 .tl-item {
   background: var(--surface);
