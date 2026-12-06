@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompactBench: Long-Horizon Context Compaction Without Silent Drift — Faisal Sharif</title>
+  <meta name="description" content="Measuring long-horizon LLM agent context compression using fact-recall, numeric-anchor preservation, AST repo skeletons, episodic checkpoints, and StreamingLLM KV sinks." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · CompactBench &amp; Agent Memory · Dec 2026</div>
+      <h1>CompactBench: Compressing Agent Context Without Silent Numerical Drift</h1>
+      <p class="subtitle">Why naive rolling summarization breaks multi-turn coding &amp; data-engineering agents—and how deterministic fidelity gates, AST skeletons, and episodic checkpoints keep 100% of critical facts alive.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. The Hidden Failure Mode of Multi-Turn Context Windows</h2>
+    <p>Long-horizon Data Engineering and STEM agents routinely accumulate 50–150k tokens of CI logs, SQL schemas, and compiler diagnostics. When an agent harness blindly truncates or summarizes old turns, the output often looks fluent while quietly dropping exact tolerances (<code>RMSE = 0.0041</code>), failing file paths (<code>pipeline/cdc.py</code>), or error codes—causing the agent to enter infinite retry loops.</p>
+
+    <h2>2. Four Deterministic Compaction Primitives in <code>compactbench-kit</code></h2>
+    <ul>
+      <li><strong>Fact-Recall &amp; Numeric-Anchor Gates:</strong> Quantify whether every required identifier and exact numerical value survived compaction at a minimum compression ratio (<code>&gt;= 3.0x</code>).</li>
+      <li><strong>AST Repo-Map Skeletonizer:</strong> Replace full Python source dumps with compact class/method signatures parsed directly via <code>ast</code>.</li>
+      <li><strong>Episodic Checkpointing + Salience Pruning:</strong> Pin the original goal turn, preserve every turn containing <code>ERROR</code>/<code>Traceback</code>/<code>Timeout</code>, retain the recent sliding tail, and stamp a SHA-256 provenance digest.</li>
+      <li><strong>StreamingLLM Attention-Sink + Sliding-Window KV Budgets:</strong> Retain initial sink tokens alongside the newest window tokens to cut KV memory by 85–95% without attention collapse.</li>
+    </ul>
+
+    <pre class="code-block"><code>from compactbench import compact_turn_history, passes_compact_gate
+
+ckpt = compact_turn_history(turns, pin_head=1, keep_tail=2, preserve_critical=True)
+summary = " ".join(t["content"] for t in ckpt.retained_turns)
+assert passes_compact_gate({"pipeline/cdc.py", "14/14"}, summary, original_tokens=920, compacted_tokens=230)</code></pre>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="../index.html#calculator">Try the Live CompactBench Simulator &rarr;</a>
+      <a class="btn-secondary" href="https://github.com/faisal37990/compactbench-kit" target="_blank" rel="noreferrer" style="margin-left:0.75rem;">View compactbench-kit (v1.1.0) &rarr;</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>

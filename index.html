@@ -14,6 +14,8 @@
       <div class="nav-links">
         <a href="#projects">Open Source</a>
         <a href="#calculator">Eval Lab</a>
+        <a href="#articles">Articles</a>
+        <a href="#oss">Upstream PRs</a>
         <a href="#experience">Experience</a>
         <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
         <a href="https://linkedin.com/in/mohammedalfaisal-sharif/" target="_blank" rel="noreferrer" class="btn-outline">LinkedIn</a>
@@ -214,6 +216,42 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <div class="cb-metric-box"><span>Convergence</span><strong id="gci-mono">MONOTONE</strong></div>
           </div>
         </div>
+      </div>
+    </section>
+
+    <section id="articles" class="section">
+      <div class="section-header">
+        <h2>Engineering Deep-Dive Articles</h2>
+        <p>Architecture notes and field reports from building TerminalBench 5, CompactBench, Harbor sandboxes, and upstream OSS fixes.</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <div class="card-tag">Harbor · Docker Internals</div>
+          <h3>Why Killing <code>docker exec</code> Leaves Timed-Out AI Agents Running</h3>
+          <p>How host-side exec cancellation leaves container process trees alive during verification—and the Linux <code>/proc</code> fix merged into Harbor PR #4666 (17/17 CI green).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/harbor-docker-timeout-cleanup.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-tag">TerminalBench 5 · Evaluation</div>
+          <h3>Designing Frontier-Stumping TerminalBench 5 Environments</h3>
+          <p>Inside the 4-way offline Docker control gate, worst-ratio diagnostics, and coupled STEM/Data Engineering benchmark design.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/terminalbench-5-four-way-controls.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div class="card-tag">CompactBench · Agent Memory</div>
+          <h3>Compressing Agent Context Without Silent Numerical Drift</h3>
+          <p>Fact-recall gates, AST repo-map skeletons, episodic checkpoints, and StreamingLLM attention sinks for 100k+ token trajectories.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/compactbench-context-fidelity.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 

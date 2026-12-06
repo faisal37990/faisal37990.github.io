@@ -205,6 +205,21 @@ h1 span { color: var(--accent); }
 }
 .gist-card h4 { font-size: 1rem; color: var(--text); }
 .gist-card p { font-size: 0.87rem; color: var(--muted); }
+.article-body { max-width: 840px; }
+.article-body h2 { font-size: 1.45rem; margin: 2rem 0 0.75rem; color: var(--text); }
+.article-body p, .article-body li { color: #cbd5e1; margin-bottom: 0.9rem; font-size: 1.02rem; }
+.article-body ul, .article-body ol { padding-left: 1.4rem; margin-bottom: 1.1rem; }
+.code-block {
+  background: #060a14;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem 1.15rem;
+  overflow-x: auto;
+  margin: 1rem 0 1.4rem;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+.code-block code { background: none; color: #7dd3fc; padding: 0; }
 .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
 .tl-item {
   background: var(--surface);
