@@ -173,8 +173,8 @@ function initProjectFilters() {
   if (!bar) return;
   const cards = Array.from(document.querySelectorAll("#projects .card-grid .card"));
   const buckets = {
-    eval: /terminal-bench|compactbench|agentic-llm|rlvr|contamination|trace-replay|rag-retrieval|sql-agent|structured-output|judge-calibrator|awesome-terminalbench/i,
-    mcp: /mcp|pipeline-diagnostic|fde|rag-retrieval|sql-agent|structured-output/i,
+    eval: /terminal-bench|compactbench|agentic-llm|rlvr|contamination|trace-replay|rag-retrieval|sql-agent|structured-output|judge-calibrator|multi-agent-orchestration|awesome-terminalbench/i,
+    mcp: /mcp|pipeline-diagnostic|fde|rag-retrieval|sql-agent|structured-output|multi-agent-orchestration/i,
     data: /bigquery|iceberg|cdc|pipeline-diagnostic|sql-agent/i,
     infra: /harbor|serving-slo|scientific-verifier|cuda-hpc/i,
   };

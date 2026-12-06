@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verifying Multi-Agent Topologies: Handoff Cycles, Write Conflicts & Token Amplification — Faisal Sharif</title>
+  <meta name="description" content="How multi-agent swarms fail in production via unbounded handoff loops, concurrent workspace write races, and 40x token amplification—and how orchbench verifies topologies deterministically before deployment." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Multi-Agent Systems · Orchestration Evaluation · Dec 2026</div>
+      <h1>Verifying Multi-Agent Topologies: Handoff Cycles, Write Conflicts &amp; Token Amplification</h1>
+      <p class="subtitle">Why multi-agent workflows silently burn budgets through ping-pong handoffs and concurrent file clobbers—and how <code>multi-agent-orchestration-bench</code> (<code>orchbench</code>) catches all four failure classes deterministically.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Four Deterministic Failure Modes of Multi-Agent Swarms</h2>
+    <ul>
+      <li><strong>Unbounded Handoff Cycles &amp; Non-Terminal Dead Ends:</strong> Planner-to-coder-to-planner loops without explicit recursion caps burn entire token budgets; non-terminal nodes with zero outgoing edges silently stall workflows.</li>
+      <li><strong>Token Amplification Explosions:</strong> Repeating shared context across 5 specialist agents turns a 1,200-token user request into a 45,000-token bill (37.5x amplification). Auditing per-agent share exposes the dominant cost center immediately.</li>
+      <li><strong>Concurrent Workspace Write Races:</strong> Parallel coding or ETL subagents writing to the same file or table interval silently overwrite each other's changes unless write-interval overlap is gated in CI.</li>
+      <li><strong>Supervisor Routing Drift:</strong> A supervisor with 85% overall accuracy can still have 0.30 recall on a rare specialist agent; tracking per-agent macro-F1 exposes silent misrouting before production rollout.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/multi-agent-orchestration-bench/" target="_blank" rel="noreferrer">Launch Live Orchestration Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/multi-agent-orchestration-bench" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View orchbench Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
