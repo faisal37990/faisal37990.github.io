@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sizing GPU HBM KV-Caches &amp; DistServe Goodput for Long-Horizon AI Agents — Faisal Sharif</title>
+  <meta name="description" content="Exact GQA/FP8 KV-cache memory sizing, preemption-safe max_num_seqs planning, DistServe TTFT/TPOT Goodput SLOs, and multi-turn prompt-caching economics for vLLM and agentic workloads." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · LLM Serving Infrastructure &amp; Capacity Planning · Dec 2026</div>
+      <h1>Sizing GPU HBM KV-Caches &amp; DistServe Goodput for Long-Horizon Agents</h1>
+      <p class="subtitle">Why raw tokens/sec hides tail-latency SLO breaches—and how exact GQA/FP8 KV-cache sizing, DistServe TTFT/TPOT Goodput, and prefix-caching cost models keep production vLLM/SGLang clusters stable under multi-turn agent loops.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Why Aggregate Throughput Misleads Under Multi-Turn Agent Load</h2>
+    <p>A serving deployment reporting high aggregate decode throughput can still fail interactive engineering SLOs whenever long prefill prompts stall decode batches (violating TPOT) or queueing spikes push Time-to-First-Token (TTFT) past 500 ms. Production teams therefore track <strong>joint SLO Goodput</strong>: the fraction of requests simultaneously satisfying <code>TTFT &le; budget</code> and <code>TPOT &le; budget</code>.</p>
+
+    <h2>2. Exact GPU HBM KV-Cache Capacity &amp; Preemption-Safe <code>max_num_seqs</code></h2>
+    <p>Every cached token consumes <code>2 &times; n_layers &times; n_kv_heads &times; head_dim &times; dtype_bytes</code> bytes of GPU HBM. For an 80-layer, 8-KV-head GQA 70B model at 8,192 tokens:</p>
+    <pre class="code-block"><code># FP16 KV: 2 * 80 * 8 * 128 * 2 = 327,680 B/tok -> 2,560 MB / 8K req
+# FP8  KV: 2 * 80 * 8 * 128 * 1 = 163,840 B/tok -> 1,280 MB / 8K req
+slobench kv-plan --layers 80 --kv-heads 8 --seq-len 8192 \
+  --gpu-gb 160 --weights-gb 70 --kv-dtype fp8</code></pre>
+    <ul>
+      <li><strong>FP8 KV-cache quantization doubles safe concurrency:</strong> On 2&times;H100 (160 GB HBM), switching KV from FP16 to FP8 lifts preemption-safe concurrency from ~24 to ~48 simultaneous 8K-token agent trajectories while keeping 15% block-fragmentation headroom.</li>
+      <li><strong>Quadratic multi-turn context growth:</strong> Across a 25-turn coding or TerminalBench trajectory adding 1.9K tokens/turn, uncached input tokens grow quadratically—making prefix caching (85%+ hit ratio) and CompactBench context compaction essential for 60–75% cost reduction.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/llm-serving-slo-bench/" target="_blank" rel="noreferrer">Launch Serving SLO &amp; KV-Cache Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/llm-serving-slo-bench" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
