@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>23 PRs</strong><span>Upstream OSS Across 19 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>24 PRs</strong><span>Upstream OSS Across 20 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>37 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -940,6 +940,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/streaming-lakehouse-compaction-zorder-and-snapshots.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="card">
+          <span class="badge">Multi-Cloud Interop · fsspec/universal_pathlib</span>
+          <h3>Bridging <code>fsspec</code> &amp; Rust <code>object_store</code> With <code>StorageOptions</code> (#619)</h3>
+          <p>Custom read-only <code>StorageOptions</code> mapping adding <code>.to_unchained()</code> and <code>.to_object_store()</code> across AWS S3, GCP GCS, and Azure ADLS for Polars &amp; Delta-RS.</p>
+          <div class="links">
+            <a href="articles/universal-pathlib-storage-options-object-store.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1125,6 +1133,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Sanitize NumPy Array &amp; Scalar GRIB2 Attributes for Zarr JSON Serialization</h4>
           <p>Added recursive <code>_sanitize_attrs()</code> conversion for <code>np.ndarray</code>, byte arrays, <code>np.generic</code> scalars, and nested containers across <code>_store_array()</code> and <code>scan_grib()</code> global attributes under Zarr v3.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/kerchunk/pull/600" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">fsspec/universal_pathlib · PR #619 (Closes #459 · 20th Tier-1 Repo Milestone)</div>
+          <h4>Custom Read-Only <code>StorageOptions</code> Mapping With <code>to_unchained()</code> &amp; <code>to_object_store()</code></h4>
+          <p>Replaced <code>MappingProxyType</code> on <code>UPath.storage_options</code> with a drop-in read-only <code>StorageOptions</code> mapping adding pretty <code>__repr__</code>, per-protocol unchaining for <code>fsspec.open()</code>, and Rust <code>object_store</code> translation for S3/GCS/Azure (447/447 tests green).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/universal_pathlib/pull/619" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>

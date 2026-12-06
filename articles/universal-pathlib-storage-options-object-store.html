@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bridging fsspec &amp; Rust object_store With a Custom StorageOptions Mapping in fsspec/universal_pathlib (#619) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/fsspec/universal_pathlib/pull/619">Upstream PR #619</a> · <a href="https://github.com/fsspec/universal_pathlib/issues/459">Issue #459</a> · <a href="https://gist.github.com/faisal37990/0c428d5b0d12c43b192fc494fa4cb6e9">Gist #54</a></p>
+  <h1>Bridging <code>fsspec</code> &amp; Rust <code>object_store</code> With <code>StorageOptions</code> in <code>fsspec/universal_pathlib</code></h1>
+  <div class="meta">Faisal Sharif · Multi-Cloud Storage Interop (Polars / Delta-RS / fsspec) · December 2026</div>
+
+  <p>Modern Python lakehouse stacks routinely mix <code>fsspec</code>/<code>UPath</code> path abstractions with Rust-powered engines (Polars, Delta-RS, DuckDB, obstore) built on Apache Arrow's <code>object_store</code> crate. Previously, <code>UPath.storage_options</code> returned a plain <code>types.MappingProxyType</code>, forcing teams to hand-roll fragile option translators for chained URLs and S3/GCS/Azure credentials.</p>
+
+  <h2>The Custom <code>StorageOptions</code> Mapping (<a href="https://github.com/fsspec/universal_pathlib/pull/619">universal_pathlib#619</a>)</h2>
+  <pre><code>from upath import UPath
+
+# 1. Unchain nested target_protocol/target_options for fsspec.open()
+p = UPath("zip://a.txt::file:///tmp/archive.zip", zip={"mode": "r"}, file={"auto_mkdir": True})
+p.storage_options.to_unchained()
+# -> {'zip': {'mode': 'r'}, 'file': {'auto_mkdir': True}}
+
+# 2. Translate s3fs / gcsfs / adlfs options to Rust object_store string keys
+s3 = UPath("s3://bucket/data.parquet", anon=True, client_kwargs={"region_name": "us-west-2"})
+s3.storage_options.to_object_store()
+# -> {'aws_skip_signature': 'true', 'aws_region': 'us-west-2'}</code></pre>
+  <p>The read-only <code>StorageOptions(Mapping[str, Any])</code> class keeps 100% backward compatibility with <code>MappingProxyType</code> (immutability, equality, <code>|</code> merging, pickling, Pydantic serialization) while adding pretty <code>__repr__</code>, arbitrary-depth <code>.to_unchained()</code>, and automatic chained-wrapper unwrapping in <code>.to_object_store()</code> across AWS S3, Google Cloud Storage (<code>google_base_url</code> / <code>google_service_account_key</code> / <code>google_skip_signature</code>), and Azure ADLS Gen2.</p>
+</article>
+</body>
+</html>
