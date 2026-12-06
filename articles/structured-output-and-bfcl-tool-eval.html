@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deterministic Structured Output &amp; BFCL Tool-Call Evaluation — Faisal Sharif</title>
+  <meta name="description" content="Why structured-output evals must separate raw vs. repaired JSON, reject Python bool-as-int coercions, and grade parallel tool calls with exact Precision/Recall/F1 and hallucination audits." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · Structured Outputs &amp; Function Calling · Dec 2026</div>
+      <h1>Deterministic Structured Output &amp; BFCL Tool-Call Evaluation</h1>
+      <p class="subtitle">Separating raw vs. repaired JSON compliance, closing the classic <code>isinstance(False, int)</code> schema trap, and grading order-independent parallel tool calls in CI.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Raw Compliance vs. Repaired Fragility</h2>
+    <p>When an LLM wraps JSON in markdown fences or emits a trailing comma, a forgiving downstream parser may mask broken structured-output adherence until a strict client rejects it in production. In <a href="https://github.com/faisal37990/structured-output-eval-bench" target="_blank" rel="noreferrer"><code>structured-output-eval-bench</code> (<code>structeval</code>)</a>, extraction explicitly tracks <code>valid_raw</code> separately from <code>valid_repaired</code> alongside the exact repairs required.</p>
+
+    <h2>2. Strict JSON Schema &amp; Parallel BFCL Tool-Call Grading</h2>
+    <ul>
+      <li><strong>No silent bool-as-int coercions:</strong> In Python, <code>isinstance(False, int)</code> evaluates to <code>True</code>—causing naive schema checkers and API validators to accept <code>"retries": false</code> as <code>0</code>. Strict type guards catch this immediately.</li>
+      <li><strong>Order-independent multi-tool F1:</strong> Modern agents emit parallel tool calls in arbitrary order. <code>grade_tool_calls()</code> matches calls as a multiset with floating-point argument tolerances while explicitly surfacing hallucinated tool names and per-argument diffs.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/structured-output-eval-bench/" target="_blank" rel="noreferrer">Launch Structured Output &amp; Tool Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/structured-output-eval-bench" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
