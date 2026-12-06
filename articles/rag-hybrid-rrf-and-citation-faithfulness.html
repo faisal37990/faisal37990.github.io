@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deterministic RAG Evaluation: Hybrid RRF, Graded NDCG &amp; Citation Grounding — Faisal Sharif</title>
+  <meta name="description" content="Replacing noisy LLM-as-a-judge RAG scores with exact graded NDCG@k, BM25+Dense Reciprocal Rank Fusion (RRF), and deterministic phantom-citation and numeric grounding audits." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · RAG &amp; Hybrid Retrieval Eval · Dec 2026</div>
+      <h1>Deterministic RAG Evaluation: Hybrid RRF &amp; Citation Faithfulness</h1>
+      <p class="subtitle">Why LLM-as-a-judge RAG pipelines drift across model upgrades—and how exact graded NDCG@k, weighted Reciprocal Rank Fusion, and deterministic citation/numeric grounding checks lock down retrieval and generation quality in CI.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Decoupling Retrieval Quality from Generation Noise</h2>
+    <p>When a RAG system returns a wrong answer, end-to-end LLM judges blur two orthogonal failures: the retriever never surfaced the right chunk, or the generator hallucinated beyond the cited chunk. Evaluating retrieval independently with graded <code>NDCG@k</code>, <code>MRR@k</code>, and <code>Recall@k</code> immediately localizes regressions.</p>
+    <p>In <a href="https://github.com/faisal37990/rag-retrieval-eval-bench" target="_blank" rel="noreferrer"><code>rag-retrieval-eval-bench</code> (<code>rageval</code>)</a>, lexical BM25 (strong on exact error codes like <code>040052</code> and SQL identifiers) and dense embeddings (strong on semantic paraphrases) are fused with deterministic <strong>Reciprocal Rank Fusion (RRF)</strong>:</p>
+    <pre class="code-block"><code>score(d) = sum_i  w_i / (k_rrf + rank_i(d))   # typically k_rrf = 60</code></pre>
+
+    <h2>2. Deterministic Citation &amp; Numeric Grounding Audits</h2>
+    <ul>
+      <li><strong>Zero phantom citations:</strong> Every inline <code>[doc_id]</code> claim is verified against the actual retrieved chunk map—catching fabricated or stale document references with zero model inference cost.</li>
+      <li><strong>Exact numeric preservation:</strong> Percentages (<code>50%</code> vs. <code>92%</code>), latency bounds (<code>88 ms</code> vs. <code>42 ms</code>), and concurrency limits are extracted with boundary-safe regexes and verified against the cited chunk text so subtle numerical hallucinations fail CI immediately.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/rag-retrieval-eval-bench/" target="_blank" rel="noreferrer">Launch RAG RRF &amp; Citation Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/rag-retrieval-eval-bench" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
