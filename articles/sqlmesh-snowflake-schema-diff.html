@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warehouse Schema-Evolution Engineering: Fixing Snowflake Integer Synonyms in SQLMesh — Faisal Sharif</title>
+  <meta name="description" content="How dialect type aliases cause false destructive DROP+ADD plans on forward-only warehouse models—and the upstream SchemaDiffer type_aliases fix shipped in SQLMesh/sqlmesh#6326." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · Data Warehousing &amp; Schema Evolution · Dec 2026</div>
+      <h1>Preventing False Destructive Drops on Snowflake Integer Synonyms in SQLMesh</h1>
+      <p class="subtitle">Why changing <code>INT</code> to <code>BIGINT</code> broke forward-only Snowflake models in SQLMesh—and the general <code>SchemaDiffer.type_aliases</code> architecture shipped upstream in <code>SQLMesh/sqlmesh#6326</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. When Identical Warehouse Types Trigger a Destructive Migration</h2>
+    <p>In Snowflake, <code>INT</code>, <code>INTEGER</code>, <code>BIGINT</code>, <code>SMALLINT</code>, <code>TINYINT</code>, and <code>BYTEINT</code> are all exact synonyms for <code>NUMBER(38, 0)</code>. Changing an existing column definition from <code>1::INT</code> to <code>1::BIGINT</code> is a complete no-op at the storage layer.</p>
+    <p>Yet in SQLMesh's <code>SchemaDiffer</code>, SQLGlot parses <code>INT</code> as <code>DType.INT</code>, <code>BIGINT</code> as <code>DType.BIGINT</code>, and <code>NUMBER(38, 0)</code> as <code>DType.DECIMAL(38, 0)</code>. Because <code>SchemaDiffer</code> compared raw <code>DataType</code> AST equality without resolving dialect aliases, switching <code>INT &rarr; BIGINT</code> planned a destructive <code>DROP COLUMN</code> + <code>ADD COLUMN</code>—failing forward-only incremental models even though zero bytes needed to change.</p>
+
+    <h2>2. The Clean Solution: Dialect-Level <code>type_aliases</code> Resolution</h2>
+    <p>Instead of hardcoding Snowflake special cases inside diff loops, I added an explicit <code>type_aliases: Dict[exp.DType, exp.DataType]</code> mapping to <code>SchemaDiffer</code> and resolved unparameterized alias types in both <code>_resolve_alter_operations()</code> and <code>_is_compatible_type()</code>:</p>
+    <pre class="code-block"><code># In SnowflakeEngineAdapter.SCHEMA_DIFFER_KWARGS:
+"type_aliases": {
+    exp.DataType.build(alias, dialect="snowflake").this: exp.DataType.build(
+        "NUMBER(38, 0)", dialect="snowflake"
+    )
+    for alias in ("INT", "INTEGER", "BIGINT", "SMALLINT", "TINYINT", "BYTEINT")
+}</code></pre>
+    <ul>
+      <li><strong>Zero-op alias switches:</strong> Moving between any pair of Snowflake integer synonyms or <code>NUMBER(38, 0)</code> emits <code>[]</code> (no alter, no destructive drop).</li>
+      <li><strong>Precision widening preserved:</strong> Widening <code>NUMBER(10, 0) &rarr; BIGINT</code> resolves to <code>DECIMAL(10, 0) &rarr; DECIMAL(38, 0)</code> and emits a safe non-destructive <code>ALTER COLUMN</code>.</li>
+      <li><strong>True destructive changes stay blocked:</strong> Narrowing <code>BIGINT &rarr; NUMBER(10, 0)</code> or switching <code>INT &rarr; VARCHAR</code> still triggers the destructive drop guard.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/SQLMesh/sqlmesh/pull/6326" target="_blank" rel="noreferrer">Read Upstream PR #6326 &rarr;</a>
+      <a class="btn-primary" href="https://faisal37990.github.io/gcp-bigquery-elt-pipeline/" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">Try Schema-Evolution Studio &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>

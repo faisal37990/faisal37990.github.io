@@ -300,6 +300,15 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/mcp-gateway-zero-trust-fde.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="card">
+          <div class="card-tag">SQLMesh · Data Warehousing</div>
+          <h3>Preventing False Destructive Drops on Snowflake Integer Synonyms</h3>
+          <p>How dialect-level <code>type_aliases</code> resolution in SQLMesh's <code>SchemaDiffer</code> fixes false forward-only drops on Snowflake integer synonyms (PR #6326).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/sqlmesh-snowflake-schema-diff.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -371,6 +380,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Terminate Orphaned Docker Sandbox Processes on Exec Cancellation</h3>
           <p>Added unique <code>_INSPECT_EXEC_ID</code> tagging and AnyIO-shielded, pinned-<code>PATH</code> POSIX <code>/proc</code> cleanup (supporting both <code>asyncio</code> and <code>trio</code> without <code>CAP_SYS_PTRACE</code>) so cancelled Docker sandbox commands never keep mutating workspaces during scoring.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">SQLMesh/sqlmesh · PR #6326 (Closes #6281 · Linux Foundation)</div>
+          <h3>Treat Snowflake Integer Synonyms as <code>NUMBER(38, 0)</code> in <code>SchemaDiffer</code></h3>
+          <p>Added dialect-level <code>type_aliases</code> resolution to <code>SchemaDiffer</code> and mapped Snowflake's <code>INT</code>/<code>INTEGER</code>/<code>BIGINT</code>/<code>SMALLINT</code>/<code>TINYINT</code>/<code>BYTEINT</code> to <code>NUMBER(38, 0)</code>, eliminating false destructive drops on forward-only models while preserving widening/narrowing semantics.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/SQLMesh/sqlmesh/pull/6326" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
