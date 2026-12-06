@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Production AI CI/CD Release Gates: Safety Vetoes, Wald SPRT Canaries &amp; Benchmark Saturation — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/faisal37990/ai-eval-ci-regression-gate-bench">evalgate (50th Flagship Kit)</a> · <a href="https://faisal37990.github.io/ai-eval-ci-regression-gate-bench/">Live Studio #51</a></p>
+  <h1>Production AI CI/CD Release Gates: Safety Vetoes, Wald SPRT Canaries &amp; Benchmark Saturation</h1>
+  <div class="meta">Faisal Sharif · AI Evaluation Engineering, MLOps &amp; Sequential Statistics · December 2026</div>
+
+  <p>Averaging accuracy across mixed benchmark suites hides critical regressions: a +15% gain on coding can mask a -1% safety regression, while naive p-value peeking during live canary rollouts inflates false rollbacks by 5x.</p>
+
+  <h2>1. Three Deterministic Guards in <code>evalgate</code></h2>
+  <ul>
+    <li><strong>Non-Compensatory Release Gate:</strong> Hard veto on any safety-suite regression alongside paired exact McNemar non-inferiority bounds, cost-delta caps, and P99 latency SLOs.</li>
+    <li><strong>Wald SPRT Sequential Canaries:</strong> Peeking-safe log-likelihood ratio boundaries <code>log((1-beta)/alpha)</code> and <code>log(beta/(1-alpha))</code> stop degraded model rollouts early while strictly bounding false rollbacks.</li>
+    <li><strong>Benchmark Saturation Auditor:</strong> Flags legacy eval suites where frontier models cluster above <code>92%</code> with collapsed variance so teams rotate in fresh, frontier-discriminating tasks.</li>
+  </ul>
+  <p>Test SPRT canary thresholds and CI release vetoes live in <a href="https://faisal37990.github.io/ai-eval-ci-regression-gate-bench/">Live Studio #51</a>.</p>
+</article>
+</body>
+</html>
