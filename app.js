@@ -130,7 +130,40 @@ function updateBigQueryGuard() {
   document.getElementById(id).addEventListener("input", updateBigQueryGuard);
 });
 
+function updateGCI() {
+  const f1 = parseFloat(document.getElementById("gci-f1").value || "0");
+  const f2 = parseFloat(document.getElementById("gci-f2").value || "0");
+  const f3 = parseFloat(document.getElementById("gci-f3").value || "0");
+  const r = Math.max(1.05, parseFloat(document.getElementById("gci-r").value || "2.0"));
+  const eps21 = f2 - f1;
+  const eps32 = f3 - f2;
+  if (eps21 === 0) {
+    document.getElementById("gci-p").textContent = "INF";
+    document.getElementById("gci-ext").textContent = f1.toFixed(4);
+    document.getElementById("gci-fine").textContent = "0.0000%";
+    document.getElementById("gci-mono").textContent = "EXACT";
+    return;
+  }
+  const ratio = eps32 / eps21;
+  const mono = ratio > 1.0;
+  const p = Math.log(Math.abs(ratio)) / Math.log(r);
+  const rp = Math.pow(r, p);
+  const fExt = rp !== 1.0 ? f1 - eps21 / (rp - 1.0) : f1;
+  const denom = Math.abs(f1) || 1.0;
+  const gciFine = rp !== 1.0 ? (1.25 * Math.abs(eps21 / denom) / Math.abs(rp - 1.0)) * 100.0 : 0.0;
+
+  document.getElementById("gci-p").textContent = Number.isFinite(p) ? p.toFixed(4) : "N/A";
+  document.getElementById("gci-ext").textContent = Number.isFinite(fExt) ? fExt.toFixed(4) : "N/A";
+  document.getElementById("gci-fine").textContent = Number.isFinite(gciFine) ? `${gciFine.toFixed(4)}%` : "N/A";
+  document.getElementById("gci-mono").textContent = mono ? "MONOTONE" : "OSCILLATORY";
+}
+
+["gci-f1", "gci-f2", "gci-f3", "gci-r"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateGCI);
+});
+
 updateRubric();
 updatePassK();
 updateCompactBench();
 updateBigQueryGuard();
+updateGCI();
