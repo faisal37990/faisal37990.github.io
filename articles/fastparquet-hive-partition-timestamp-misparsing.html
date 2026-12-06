@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Why Parquet Hive Partitions Like hospital=RD1 Become Year 0001 Timestamps (dask/fastparquet#1004) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/dask/fastparquet/pull/1004">Upstream PR #1004</a> · <a href="https://github.com/dask/fastparquet/issues/958">Issue #958</a></p>
+  <h1>Why Parquet Hive Partitions Like <code>hospital=RD1</code> Become Year-0001 Timestamps</h1>
+  <div class="meta">Faisal Sharif · Parquet &amp; Data Lakehouse Internals · December 2026</div>
+
+  <p>Reading Hive-partitioned Parquet datasets without a <code>_metadata</code> file whose string partition keys include codes like <code>hospital=RD1</code> or <code>hospital=RD8</code> silently corrupted the column into <code>Timestamp('0001-01-01 00:00:00')</code>—or crashed with <code>ValueError: Timestamp('0001-01-01 00:00:00') is not in list</code>.</p>
+
+  <h2>Two Compounding Root Causes</h2>
+  <ol>
+    <li><strong>Spurious <code>pd.Timestamp()</code> ordinal parsing:</strong> Under pandas &ge;2.0 (non-nanosecond timestamps back to year <code>0001</code>), <code>pd.Timestamp('RD1')</code> strips English ordinal tokens (<code>st</code>/<code>nd</code>/<code>rd</code>/<code>th</code>) and fills the missing year with year <code>1</code>—turning <code>'RD1'</code> into <code>0001-01-01</code>, <code>'RD8'</code> into <code>0001-01-08</code>, and <code>'RD32'</code> into <code>2032-01-01</code>.</li>
+    <li><strong>Order-dependent category types &amp; lookup mismatch:</strong> Because <code>_strip_path_tail()</code> returns an unordered <code>set</code>, visiting a numeric/date-like partition before a string partition left <code>cats[key]</code> with mixed types; and when <code>cats[key]</code> was all strings, <code>core.read_row_group()</code> still re-parsed the path via <code>val_to_num(val)</code> and crashed in <code>cats[cat].index(val)</code>.</li>
+  </ol>
+
+  <h2>The Fix (<a href="https://github.com/dask/fastparquet/pull/1004">dask/fastparquet#1004</a>)</h2>
+  <pre><code># 1. Guard string Timestamp parsing in fastparquet/util.py
+if not isinstance(x, str) or any(sep in x for sep in ("-", "/", ":", " ")):
+    ts = pd.Timestamp(x)
+    if not isinstance(x, str) or ts.year != 1 or "0001" in x:
+        return ts
+
+# 2. Keep mixed string partition categories homogeneous in api.py &amp; core.py
+# Track raw_vals per partition key; skip val_to_num when val is already in cats[cat].</code></pre>
+</article>
+</body>
+</html>
