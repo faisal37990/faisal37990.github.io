@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>25 PRs</strong><span>Upstream OSS Across 21 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>26 PRs</strong><span>Upstream OSS Across 22 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>38 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -973,6 +973,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/gpu-kv-cache-quantization-and-roofline-decode.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="card">
+          <span class="badge">Array Compression · zarr-developers/numcodecs</span>
+          <h3>Restoring <code>zarr-python</code> v2 Compatibility in <code>numcodecs</code> 0.16+ (#927)</h3>
+          <p>Re-exporting Cython <code>cbuffer_sizes</code> &amp; <code>cbuffer_metainfo</code> aliases in <code>blosc.pyx</code> so <code>zarr</code> v2 co-installs cleanly with <code>numcodecs >= 0.16</code>.</p>
+          <div class="links">
+            <a href="articles/numcodecs-blosc-zarr-v2-compat.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1170,6 +1178,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Add <code>STATUS_NO_LOGON_SERVERS</code> (<code>0xC000005E</code>) &amp; <code>NoLogonServers</code> Exception</h4>
           <p>Added MS-ERREF <code>NtStatus.STATUS_NO_LOGON_SERVERS</code> and metaclass-registered <code>NoLogonServers(SMBResponseException)</code> with dispatch &amp; instantiation tests (241/241 unit tests green).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/jborean93/smbprotocol/pull/373" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">zarr-developers/numcodecs · PR #927 (Closes #849 · 26th PR / 22nd Tier-1 Repo)</div>
+          <h4>Re-export <code>cbuffer_sizes</code> &amp; <code>cbuffer_metainfo</code> in <code>numcodecs.blosc</code></h4>
+          <p>Restored public backwards-compatibility aliases in <code>src/numcodecs/blosc.pyx</code> with regression tests and release notes so <code>zarr-python</code> v2 imports cleanly on <code>numcodecs 0.16+</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/zarr-developers/numcodecs/pull/927" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
