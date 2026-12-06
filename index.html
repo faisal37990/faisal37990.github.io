@@ -106,6 +106,16 @@
         </article>
 
         <article class="card">
+          <div class="card-tag">STEM · Physics &amp; CFD Verification</div>
+          <h3>scientific-verifier-kit</h3>
+          <p>Zero-dependency STEM verification library &amp; CLI (<code>sciverify</code>) with Roache GCI mesh convergence, SI dimensional algebra, conservation-law residuals, interval overlap, and 4-way Docker control gates.</p>
+          <div class="card-footer">
+            <span>Python · Physics · CFD · GCI</span>
+            <a href="https://github.com/faisal37990/scientific-verifier-kit" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
           <div class="card-tag">Field Guide · Architecture Patterns</div>
           <h3>awesome-terminalbench-eval-patterns</h3>
           <p>Curated engineering pattern handbook for TerminalBench 3–5, CompactBench, zero-network Harbor sandboxing, worst-ratio diagnostics, and long-horizon Data Engineering benchmarks.</p>
@@ -188,6 +198,22 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           </div>
           <pre id="bq-report" class="cb-preview"></pre>
         </div>
+
+        <div class="lab-panel lab-panel-wide">
+          <h3>Roache GCI Mesh-Convergence &amp; Richardson Extrapolation Calculator (STEM / CFD)</h3>
+          <div class="cb-controls">
+            <div class="input-row" style="margin-bottom:0;"><label for="gci-f1">Fine (f1)</label><input type="number" id="gci-f1" step="0.01" value="104.00" /></div>
+            <div class="input-row" style="margin-bottom:0;"><label for="gci-f2">Medium (f2)</label><input type="number" id="gci-f2" step="0.01" value="116.00" /></div>
+            <div class="input-row" style="margin-bottom:0;"><label for="gci-f3">Coarse (f3)</label><input type="number" id="gci-f3" step="0.01" value="164.00" /></div>
+            <div class="input-row" style="margin-bottom:0;"><label for="gci-r">Ratio (r)</label><input type="number" id="gci-r" step="0.1" min="1.1" value="2.0" /></div>
+          </div>
+          <div class="cb-metrics">
+            <div class="cb-metric-box"><span>Observed Order (p)</span><strong id="gci-p">2.00</strong></div>
+            <div class="cb-metric-box"><span>Richardson f_ext</span><strong id="gci-ext">100.0000</strong></div>
+            <div class="cb-metric-box"><span>Fine GCI (%)</span><strong id="gci-fine">0.00%</strong></div>
+            <div class="cb-metric-box"><span>Convergence</span><strong id="gci-mono">MONOTONE</strong></div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -243,7 +269,7 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p style="margin-top:0.5rem;"><a href="https://github.com/harbor-framework/harbor/pull/4666" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">apache/iceberg-python · PR #4630 (Closes #4625)</div>
+          <div class="tl-date">apache/iceberg-python · PR #4630 (Closes #4625 · 20/20 CI Green)</div>
           <h3>Skip Already-Deleted Manifests &amp; Manifest Lists in <code>purge_table</code></h3>
           <p>Hardened <code>MetastoreCatalog.purge_table</code> and <code>delete_data_files</code> to skip already-removed manifest lists and manifests (<code>FileNotFoundError</code>) with debug logging while still deleting remaining table files and propagating all non-missing-file errors.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/apache/iceberg-python/pull/4630" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
