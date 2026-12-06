@@ -34,7 +34,7 @@
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
         <div class="kpi-card"><strong>11 PRs</strong><span>Upstream OSS Across 8 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>25 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>26 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -44,9 +44,9 @@
     <section id="projects" class="section">
       <div class="section-header">
         <h2>Flagship Open-Source Repositories</h2>
-        <p>24 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
+        <p>25 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter flagship repositories by domain">
-          <button type="button" class="filter-pill active" data-filter="all">All (24)</button>
+          <button type="button" class="filter-pill active" data-filter="all">All (25)</button>
           <button type="button" class="filter-pill" data-filter="eval">AI Eval &amp; RLVR</button>
           <button type="button" class="filter-pill" data-filter="mcp">MCP &amp; FDE</button>
           <button type="button" class="filter-pill" data-filter="data">Data &amp; Lakehouse</button>
@@ -201,6 +201,16 @@
           <div class="card-footer">
             <span>Harbor · Kubernetes · Pages</span>
             <a href="https://faisal37990.github.io/k8s-harbor-ml-containers/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Sandbox Security · Live Isolation Studio</div>
+          <h3>agent-sandbox-security-bench</h3>
+          <p>Zero-dependency AI sandbox security verifier (<code>sandboxbench</code>) detecting Zip-slip &amp; symlink escapes, scoring Docker/Harbor hardening (0–100), and blocking env-secret leaks &amp; fork bombs.</p>
+          <div class="card-footer">
+            <span>Docker · AppSec · Harbor · Pages</span>
+            <a href="https://faisal37990.github.io/agent-sandbox-security-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
@@ -598,6 +608,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <div class="card-footer">
             <span>Dec 2026 · 3 min read</span>
             <a href="articles/odcs-data-contracts-and-psi-drift-gates.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Sandbox Security · Harbor &amp; Docker</div>
+          <h3>Zero-Trust Agent Sandboxing: Symlink Escapes, Fork Bombs &amp; Env Leaks</h3>
+          <p>Auditing TerminalBench and Harbor container specs against Zip-slip symlink pivots, unbounded PIDs, and subprocess credential scraping deterministically with <code>sandboxbench</code>.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/agent-sandbox-isolation-and-symlink-escape-auditing.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>
