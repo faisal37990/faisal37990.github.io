@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Forwarding Shared Runner Options Across Multi-Node SLURM Clusters in dask-jobqueue — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/dask/dask-jobqueue/pull/708">Upstream PR #708</a> · <a href="https://github.com/dask/dask-jobqueue/issues/681">Issue #681</a></p>
+  <h1>Forwarding Shared Runner Options Across Multi-Node SLURM Clusters in dask-jobqueue</h1>
+  <div class="meta">Faisal Sharif · Distributed Computing &amp; HPC Open-Source Engineering · December 2026</div>
+
+  <p>On InfiniBand-connected HPC clusters, <code>SLURMCluster(..., interface="ib0")</code> lets users bind Dask communication to the high-speed fabric with a single argument. Under multi-node MPI/<code>srun</code> execution via <code>SLURMRunner</code>, however, passing <code>interface="ib0"</code> raised <code>TypeError: BaseRunner.__init__() got an unexpected keyword argument 'interface'</code>, forcing users to duplicate the option inside both <code>scheduler_options</code> and <code>worker_options</code>.</p>
+
+  <h2>Precedence-Preserving <code>**kwargs</code> Forwarding</h2>
+  <p>In <a href="https://github.com/dask/dask-jobqueue/pull/708">dask/dask-jobqueue#708</a>, <code>BaseRunner.__init__()</code> captures shared <code>**kwargs</code> and merges them as defaults into both <code>scheduler_options</code> and <code>worker_options</code> without mutating caller-supplied dictionaries:</p>
+  <pre><code>self.scheduler_options = {
+    **kwargs,
+    **(scheduler_options if scheduler_options is not None else {}),
+}
+self.worker_options = {
+    **kwargs,
+    **(worker_options if worker_options is not None else {}),
+}</code></pre>
+  <p>The common case becomes <code>with SLURMRunner(interface="ib0") as runner:</code>, while split-fabric deployments (for example separate client&harr;scheduler and worker&harr;scheduler NICs) continue to override either role explicitly via <code>scheduler_options</code> or <code>worker_options</code>.</p>
+</article>
+</body>
+</html>

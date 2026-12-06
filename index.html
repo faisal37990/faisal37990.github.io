@@ -33,8 +33,8 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>13 PRs</strong><span>Upstream OSS Across 10 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>26 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>14 PRs</strong><span>Upstream OSS Across 10 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>28 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -44,9 +44,9 @@
     <section id="projects" class="section">
       <div class="section-header">
         <h2>Flagship Open-Source Repositories</h2>
-        <p>25 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
+        <p>27 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter flagship repositories by domain">
-          <button type="button" class="filter-pill active" data-filter="all">All (25)</button>
+          <button type="button" class="filter-pill active" data-filter="all">All (27)</button>
           <button type="button" class="filter-pill" data-filter="eval">AI Eval &amp; RLVR</button>
           <button type="button" class="filter-pill" data-filter="mcp">MCP &amp; FDE</button>
           <button type="button" class="filter-pill" data-filter="data">Data &amp; Lakehouse</button>
@@ -291,6 +291,26 @@
           <div class="card-footer">
             <span>Architecture · Mermaid · Pages</span>
             <a href="https://faisal37990.github.io/awesome-terminalbench-eval-patterns/" target="_blank" rel="noreferrer">Live Handbook &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">AI Security · Live Red-Team Studio</div>
+          <h3>prompt-injection-eval-bench</h3>
+          <p>Zero-dependency prompt-injection, indirect RAG poisoning &amp; tool-hijacking harness (<code>pinjbench</code>) measuring ASR, Benign FPR, Wilson 95% CI, Base64/zero-width smuggling, canary leaks, and SSRF tool guards.</p>
+          <div class="card-footer">
+            <span>AI Security · RAG · Red-Team · Pages</span>
+            <a href="https://faisal37990.github.io/prompt-injection-eval-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Vector Search · Live Pareto Studio</div>
+          <h3>vector-index-recall-bench</h3>
+          <p>Zero-dependency ANN &amp; embedding retrieval bench (<code>vecbench</code>) auditing Recall@k vs. QPS Pareto frontiers, symmetric <code>int8</code> (4&times;) / binary (32&times;) quantization distortion, and metadata filter-selectivity collapse.</p>
+          <div class="card-footer">
+            <span>HNSW · Quantization · RAG · Pages</span>
+            <a href="https://faisal37990.github.io/vector-index-recall-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
@@ -634,10 +654,40 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
         <article class="card">
           <div class="card-tag">Kubernetes Security · PR #982</div>
           <h3>Cutting ~130 CRITICAL CVEs From <code>dask-kubernetes-operator</code></h3>
-          <p>Separating the <code>hatch-vcs</code> builder stage from a <code>python:3.12-slim</code> runtime stage to strip ImageMagick/libraw/mariadb CVEs cleanly (<code>dask/dask-kubernetes#982</code>).</p>
+          <p>Separating the <code>hatch-vcs</code> builder stage from a <code>python:3.12-slim</code> runtime stage to strip ImageMagick/libraw/mariadb CVEs cleanly (<code>dask/dask-kubernetes#982</code> · 8/8 Operator CI green).</p>
           <div class="card-footer">
             <span>Dec 2026 · 3 min read</span>
             <a href="articles/dask-kubernetes-operator-slim-cve-hardening.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">AI Red-Teaming · pinjbench</div>
+          <h3>Benchmarking Prompt Injection, Indirect RAG Poisoning &amp; Tool Hijacking</h3>
+          <p>Why ASR alone is gameable: pairing Benign FPR, Wilson 95% CIs, Base64/zero-width decoding, canary leak checks, and SSRF tool allowlists.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/prompt-injection-and-indirect-rag-redteam-eval.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Vector Search · vecbench</div>
+          <h3>Recall@k Pareto Frontiers, Int8 Quantization &amp; Filter-Selectivity Collapse</h3>
+          <p>Why low-selectivity multi-tenant predicates collapse post-filtered HNSW Recall@10, and how to compute exact pre-filter switchover cutoffs.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/vector-index-pareto-quantization-and-filter-collapse.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Dask-Jobqueue · PR #708</div>
+          <h3>Forwarding Shared Runner Options Across Multi-Node SLURM Clusters</h3>
+          <p>Supporting <code>SLURMRunner(interface="ib0")</code> via precedence-preserving <code>BaseRunner</code> <code>**kwargs</code> forwarding without mutating caller option dicts (<code>dask/dask-jobqueue#708</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-jobqueue-runner-shared-kwargs.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>
@@ -761,10 +811,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-jobqueue/pull/707" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">dask/dask-kubernetes · PR #982 (Closes #973 · Kubernetes Operator Security)</div>
+          <div class="tl-date">dask/dask-kubernetes · PR #982 (Closes #973 · 8/8 Operator &amp; Lint CI Green)</div>
           <h3>Use <code>python:3.12-slim</code> Runtime Stage to Eliminate ~130 CRITICAL CVEs</h3>
           <p>Hardened <code>dask_kubernetes/operator/deployment/Dockerfile</code> by keeping <code>python:3.12 AS builder</code> for <code>hatch-vcs</code> while switching the final runtime stage to <code>python:3.12-slim</code> with <code>--no-cache-dir</code> and build-artifact cleanup.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-kubernetes/pull/982" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-jobqueue · PR #708 (Closes #681 · Help Wanted · ReadTheDocs Green)</div>
+          <h3>Forward Shared <code>**kwargs</code> in <code>BaseRunner</code> to Scheduler &amp; Worker Options</h3>
+          <p>Enabled <code>SLURMRunner(interface="ib0")</code> and other shared <code>Scheduler</code>/<code>Worker</code> kwargs via precedence-preserving non-mutating dict merges in <code>BaseRunner.__init__()</code> and <code>SLURMRunner.__init__()</code> with full async unit tests and docs.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-jobqueue/pull/708" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
