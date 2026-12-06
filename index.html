@@ -171,6 +171,23 @@
           </div>
           <pre id="cb-preview" class="cb-preview"></pre>
         </div>
+
+        <div class="lab-panel lab-panel-wide">
+          <h3>BigQuery FinOps Dry-Run Cost &amp; Partition-Pruning Guardrail</h3>
+          <textarea id="bq-sql" class="lab-textarea" aria-label="BigQuery SQL query input">SELECT entity_id, tier, valid_from
+FROM `analytics_prod.dim_customer_scd2`
+WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea>
+          <div class="cb-controls">
+            <div class="input-row" style="margin-bottom:0;"><label for="bq-gb">Dry-Run Scan (GB)</label><input type="number" id="bq-gb" min="0" max="50000" value="48" /></div>
+            <div class="input-row" style="margin-bottom:0;"><label for="bq-cap">Cost Cap ($)</label><input type="number" id="bq-cap" min="0.5" max="1000" step="0.5" value="5" /></div>
+          </div>
+          <div class="cb-metrics">
+            <div class="cb-metric-box"><span>On-Demand Cost ($6.25/TB)</span><strong id="bq-cost">$0.00</strong></div>
+            <div class="cb-metric-box"><span>Guardrail Status</span><strong id="bq-status">PASS</strong></div>
+            <div class="cb-metric-box"><span>Flags Triggered</span><strong id="bq-flags">0</strong></div>
+          </div>
+          <pre id="bq-report" class="cb-preview"></pre>
+        </div>
       </div>
     </section>
 
