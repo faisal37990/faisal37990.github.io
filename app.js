@@ -175,7 +175,7 @@ function initProjectFilters() {
   const buckets = {
     eval: /terminal-bench|compactbench|agentic-llm|rlvr|contamination|trace-replay|rag-retrieval|sql-agent|structured-output|judge-calibrator|multi-agent-orchestration|synthetic-data-quality|prompt-injection|vector-index|statistical-power|guardrails|awesome-terminalbench/i,
     mcp: /mcp|pipeline-diagnostic|fde|rag-retrieval|sql-agent|structured-output|multi-agent-orchestration|prompt-injection|guardrails/i,
-    data: /bigquery|iceberg|cdc|data-contract|pipeline-diagnostic|sql-agent|vector-index|multi-cloud-lakehouse/i,
+    data: /bigquery|iceberg|cdc|data-contract|pipeline-diagnostic|sql-agent|vector-index|multi-cloud-lakehouse|dbt-warehouse/i,
     infra: /harbor|sandbox-security|serving-slo|scientific-verifier|cuda-hpc|vector-index|cost-finops|multi-cloud-lakehouse|guardrails/i,
   };
   bar.querySelectorAll(".filter-pill").forEach((btn) => {
