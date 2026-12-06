@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Least-Privilege Cross-Account S3 Writes in fsspec/s3fs Without CreateBucket — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/fsspec/s3fs/pull/1108">Upstream PR #1108</a> · <a href="https://github.com/fsspec/s3fs/issues/616">Issue #616</a></p>
+  <h1>Least-Privilege Cross-Account S3 Writes in <code>fsspec/s3fs</code> Without <code>CreateBucket</code></h1>
+  <div class="meta">Faisal Sharif · Multi-Cloud Storage &amp; Data Engineering · December 2026</div>
+
+  <p>In least-privilege enterprise AWS architectures, cross-account data pipelines frequently hold <code>s3:PutObject</code> on an existing partner bucket prefix without <code>s3:HeadBucket</code>, <code>s3:GetBucketLocation</code>, or <code>s3:CreateBucket</code>. When writing via <code>pandas.to_csv("s3://partner-bucket/prefix/out.csv")</code>, <code>fsspec.open(..., mode="w")</code> calls <code>fs.makedirs(parent, exist_ok=True)</code> before opening the object.</p>
+
+  <h2>Why It Failed</h2>
+  <p>Because bucket existence probes failed with <code>AccessDenied</code> and <code>_mkdir</code> did not inspect cached bucket subpaths in <code>self.dircache</code>, <code>_mkdir</code> fell through to <code>create_bucket</code>, raising <code>PermissionError: Access Denied</code> before <code>PutObject</code> was ever attempted.</p>
+
+  <h2>The Fix (<a href="https://github.com/fsspec/s3fs/pull/1108">fsspec/s3fs#1108</a>)</h2>
+  <pre><code># 1. Reuse non-empty cached subpaths in _mkdir before probing/creating bucket
+if any(
+    name.split("/", 1)[0] == bucket and entries
+    for name, entries in self.dircache.items()
+) or await self._exists(bucket):
+    if not key:
+        raise FileExistsError
+
+# 2. Allow exist_ok=True in _makedirs to proceed past CreateBucket PermissionError
+except (FileExistsError, PermissionError):
+    if exist_ok:
+        pass
+    else:
+        raise</code></pre>
+  <p>Direct <code>mkdir()</code> and <code>makedirs(..., exist_ok=False)</code> continue to surface <code>PermissionError</code> loudly, while write-precursor <code>makedirs(..., exist_ok=True)</code> lets least-privilege cross-account writes succeed cleanly.</p>
+</article>
+</body>
+</html>
