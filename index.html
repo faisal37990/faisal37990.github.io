@@ -32,9 +32,9 @@
         <a href="https://faisal37990.github.io/pipeline-diagnostic-studio/" target="_blank" rel="noreferrer" class="btn-secondary">Launch Live Diagnostic Studio</a>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card"><strong>47+</strong><span>Flagship Open-Source Kits</span></div>
-        <div class="kpi-card"><strong>31 PRs</strong><span>Upstream OSS Across 26 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>48 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>49+</strong><span>Flagship Open-Source Kits</span></div>
+        <div class="kpi-card"><strong>34 PRs</strong><span>Upstream OSS Across 28 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>50 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -501,6 +501,26 @@
           <div class="links">
             <a href="https://faisal37990.github.io/streaming-kafka-flink-watermark-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/streaming-kafka-flink-watermark-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">Long-Context LLM · Live Studio</div>
+          <h3>llm-long-context-needle-haystack-bench</h3>
+          <p>Long-context evaluation suite (<code>ctxbench v1.1.0</code>) quantifying Lost-in-the-Middle depth drop, RoPE/NTK/YaRN wavelength scaling, RULER effective context length, and quadratic prefill KV/TTFT budgets.</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/llm-long-context-needle-haystack-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/llm-long-context-needle-haystack-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">GPU Collectives · Live Studio #50</div>
+          <h3>gpu-nccl-allreduce-topology-bench</h3>
+          <p>NCCL collective communication kit (<code>ncclbench v1.1.0</code>) modeling Ring vs Double-Binary-Tree AllReduce BusBW, NVSwitch SHARP in-network reduction, DDP/FSDP gradient-bucketing overlap, and NVLink vs InfiniBand penalties.</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/gpu-nccl-allreduce-topology-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/gpu-nccl-allreduce-topology-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
           </div>
         </article>
 
@@ -1186,6 +1206,38 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/dask-geopandas-expr-optimize-and-multi-column-dissolve.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="article-card">
+          <div class="article-meta">Long-Context LLM · Evaluation</div>
+          <h3>Long-Context LLM Eval: Lost-in-the-Middle, RULER Effective Context &amp; YaRN RoPE</h3>
+          <p>Auditing U-shaped depth recall collapse, RULER effective-vs-claimed context gaps, YaRN base scaling, and quadratic prefill latency.</p>
+          <div class="links">
+            <a href="articles/long-context-needle-haystack-lost-in-middle-and-yarn.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">Scientific Python · Xarray / Flox</div>
+          <h3>All 13 Hyndman &amp; Fan Quantile Methods via Complex Lex-Partition in <code>flox#532</code></h3>
+          <p>Vectorizing every NumPy quantile interpolation method inside O(N) lex-partition and resolving <code>xarray_reduce</code>'s <code>method</code> kwarg collision.</p>
+          <div class="links">
+            <a href="articles/flox-all-13-numpy-quantile-methods-and-finalize-kwargs.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">GPU Networking · NCCL Collectives</div>
+          <h3>GPU NCCL Collectives: Ring vs Tree AllReduce, Gradient Bucketing &amp; NVSwitch SHARP</h3>
+          <p>Hockney alpha-beta Ring/Tree crossover math, DDP/FSDP bucket overlap efficiency, and NVSwitch in-network aggregation speedups.</p>
+          <div class="links">
+            <a href="articles/gpu-nccl-ring-vs-tree-allreduce-and-bucketing.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">AWS ECS / Fargate · Cloud Infra</div>
+          <h3>Hardening AWS ECS Fargate Startup &amp; Dask 2026 CLI in <code>dask-cloudprovider#489/#490</code></h3>
+          <p>Guarding <code>Task._update_task</code> against transient ECS <code>MISSING</code> eventual consistency and migrating container commands to <code>dask worker/scheduler</code>.</p>
+          <div class="links">
+            <a href="articles/dask-cloudprovider-ecs-eventual-consistency-and-dask-cli.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1419,6 +1471,24 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Optimize <code>dask-expr</code> DataFrame Before Constructing <code>to_feather</code> Graph</h4>
           <p>Called <code>df = df.optimize()</code> before creating partition write tasks in <code>dask_geopandas.io.arrow.to_feather</code> so <code>(df._name, d)</code> aligns with materialized graph keys on <code>dd.concat</code> and <code>write_index=False</code>.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/geopandas/dask-geopandas/pull/355" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">xarray-contrib/flox · PR #532 (Closes #340 · 32nd PR / 27th Tier-1 Repo · CI Green)</div>
+          <h4>Support <code>finalize_kwargs</code> in <code>xarray_reduce</code> &amp; All 13 NumPy Quantile Methods</h4>
+          <p>Added explicit <code>finalize_kwargs</code> to <code>xarray_reduce</code> resolving the <code>method</code> kwarg collision, and implemented all 13 Hyndman &amp; Fan / NumPy quantile interpolation methods inside vectorized O(N) complex lex-partition (Linux, Doctests &amp; Mypy CI green).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/xarray-contrib/flox/pull/532" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-cloudprovider · PR #489 (Closes #483 · 33rd PR / 28th Tier-1 Repo)</div>
+          <h4>Retry <code>Task._update_task</code> When AWS ECS <code>describe_tasks</code> Returns Empty Tasks</h4>
+          <p>Guarded <code>ecs.describe_tasks()</code> with <code>Timeout(60)</code> so transient <code>MISSING</code> responses during AWS ECS read-after-write consistency retry cleanly instead of crashing Fargate startup with <code>ValueError</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-cloudprovider/pull/489" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-cloudprovider · PR #490 (Closes #485 · 34th Upstream PR)</div>
+          <h4>Use <code>dask scheduler</code> &amp; <code>dask worker</code> Subcommands in ECS Tasks</h4>
+          <p>Migrated ECS scheduler/worker container commands from removed hyphenated scripts to <code>["dask", "scheduler"]</code> and <code>["dask", "worker"]</code> while preserving <code>dask-cuda-worker</code> for GPU tasks and container override names.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-cloudprovider/pull/490" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
