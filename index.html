@@ -48,42 +48,42 @@
       </div>
       <div class="card-grid">
         <article class="card">
-          <div class="card-tag">TerminalBench 3/4/5 · CLI</div>
+          <div class="card-tag">TerminalBench 3/4/5 · Live Studio</div>
           <h3>terminal-bench-evaluator</h3>
-          <p>Installable Python package &amp; CLI (<code>tbeval</code>) with 5-axis weighted rubrics, worst-ratio failure diagnostics, 6-root Harbor hygiene auditing, zero-network Docker spec checks, and CTRF reporting.</p>
+          <p>Installable Python package &amp; CLI (<code>tbeval</code>) with 5-axis weighted rubrics, worst-ratio failure diagnostics, 6-root Harbor hygiene auditing, zero-network Docker spec checks, and a live Evaluator Studio.</p>
           <div class="card-footer">
-            <span>Python · Docker · CTRF</span>
-            <a href="https://github.com/faisal37990/terminal-bench-evaluator" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+            <span>Python · Docker · CTRF · Pages</span>
+            <a href="https://faisal37990.github.io/terminal-bench-evaluator/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-tag">CompactBench · Context Compression</div>
+          <div class="card-tag">CompactBench · Live Fidelity Studio</div>
           <h3>compactbench-kit</h3>
-          <p>Context compaction fidelity suite (<code>compactbench</code>) featuring fact-recall &amp; numeric-anchor preservation, AST repo-map skeletonizer, StreamingLLM KV-cache sink simulator, and CI log template miner.</p>
+          <p>Context compaction fidelity suite (<code>compactbench</code>) featuring fact-recall &amp; numeric-anchor preservation, AST repo-map skeletonizer, StreamingLLM KV-cache sink simulator, and a live Fidelity Studio.</p>
           <div class="card-footer">
-            <span>Python · AST · KV-Cache</span>
-            <a href="https://github.com/faisal37990/compactbench-kit" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+            <span>Python · AST · KV-Cache · Pages</span>
+            <a href="https://faisal37990.github.io/compactbench-kit/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-tag">Agentic AI · SFT / DPO</div>
+          <div class="card-tag">Agentic AI · Live Eval Studio</div>
           <h3>agentic-llm-eval-suite</h3>
-          <p>Programmatic agentic evaluation toolkit (<code>agenteval</code>) implementing unbiased <code>Pass@k</code>, multi-judge consensus with Cohen's kappa, JSON-Schema tool-call boundary fuzzing, DPO pair curation, and PII guardrails.</p>
+          <p>Programmatic agentic evaluation toolkit (<code>agenteval</code>) implementing unbiased <code>Pass@k</code>, Brier/ECE judge calibration, Cohen's kappa consensus, DPO pair curation, and a live Eval Studio.</p>
           <div class="card-footer">
-            <span>Python · JSON Schema · DPO</span>
-            <a href="https://github.com/faisal37990/agentic-llm-eval-suite" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+            <span>Python · Pass@k · DPO · Pages</span>
+            <a href="https://faisal37990.github.io/agentic-llm-eval-suite/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
         <article class="card">
-          <div class="card-tag">Zero-Trust · CNCF Harbor &amp; K8s</div>
+          <div class="card-tag">Zero-Trust · Live Harbor/K8s Studio</div>
           <h3>k8s-harbor-ml-containers</h3>
-          <p>Hardened sandbox infrastructure kit (<code>harbor-audit</code>) with deny-all Kubernetes <code>NetworkPolicy</code>, <code>ResourceQuota</code>, immutable <code>@sha256</code> Harbor digest pinning, PodSecurity auditing, and Trivy CVE gates.</p>
+          <p>Hardened sandbox infrastructure kit (<code>harbor-audit</code>) with deny-all Kubernetes <code>NetworkPolicy</code> generator, <code>ResourceQuota</code>, immutable <code>@sha256</code> Harbor digest pinning, and Trivy CVE gates.</p>
           <div class="card-footer">
-            <span>Harbor · Kubernetes · Docker</span>
-            <a href="https://github.com/faisal37990/k8s-harbor-ml-containers" target="_blank" rel="noreferrer">View Repo &rarr;</a>
+            <span>Harbor · Kubernetes · Pages</span>
+            <a href="https://faisal37990.github.io/k8s-harbor-ml-containers/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
@@ -332,10 +332,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p style="margin-top:0.5rem;"><a href="https://github.com/apache/iceberg-python/pull/4630" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
         <div class="tl-item">
-          <div class="tl-date">apache/iceberg-python · PR #4631 (Closes #4165)</div>
+          <div class="tl-date">apache/iceberg-python · PR #4631 (Closes #4165 · Maintainer Approved · 20/20 CI Green)</div>
           <h3>Drop Deleted-Only Parent Manifests in <code>_OverwriteFiles</code></h3>
           <p>Aligned <code>_OverwriteFiles._existing_manifests</code> and <code>_deleted_entries</code> with Java Iceberg's <code>MergingSnapshotProducer.apply</code> so sequential explicit overwrites no longer accumulate unbounded deleted-only manifests or re-read dead Avro files from object storage.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/apache/iceberg-python/pull/4631" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">UKGovernmentBEIS/inspect_ai · PR #7033 (Fixes #6930 · Accepted Issue)</div>
+          <h3>Terminate Orphaned Docker Sandbox Processes on Exec Cancellation</h3>
+          <p>Added unique <code>_INSPECT_EXEC_ID</code> tagging and AnyIO-shielded, pinned-<code>PATH</code> POSIX <code>/proc</code> cleanup (supporting both <code>asyncio</code> and <code>trio</code> without <code>CAP_SYS_PTRACE</code>) so cancelled Docker sandbox commands never keep mutating workspaces during scoring.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/UKGovernmentBEIS/inspect_ai/pull/7033" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
