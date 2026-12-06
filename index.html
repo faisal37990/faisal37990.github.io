@@ -33,8 +33,8 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>27 PRs</strong><span>Upstream OSS Across 23 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>44 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>28 PRs</strong><span>Upstream OSS Across 24 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>45 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -440,7 +440,7 @@
         <article class="card">
           <span class="badge">CUDA &amp; GPU Systems · Studio #42</span>
           <h3>CUDA Tensor Core &amp; FlashAttention Roofline Bench (<code>tcbench</code>)</h3>
-          <p>Tensor Core GEMM ridge points &amp; CTA wave-quantization cliffs, FlashAttention-2/3 SRAM tiling HBM I/O reduction, and 256-register CUDA SM warp occupancy calculator (<code>v1.0.0</code>).</p>
+          <p>Tensor Core GEMM ridge points &amp; CTA wave-quantization cliffs, CUDA/Triton kernel fusion HBM savings, FlashAttention-2/3 SRAM tiling, and SM warp occupancy (<code>v1.1.0</code>).</p>
           <div class="links">
             <a href="https://faisal37990.github.io/cuda-tensor-core-roofline-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/cuda-tensor-core-roofline-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
@@ -449,7 +449,7 @@
         <article class="card">
           <span class="badge">Distributed Training · Studio #43</span>
           <h3>3D Distributed Training Parallelism Bench (<code>parabench</code>)</h3>
-          <p>Mixed-precision AdamW ZeRO-1/2/3 &amp; FSDP + TP + PP memory sharding, NCCL ring collective overlap over NVLink/InfiniBand, and GPipe/1F1B/Interleaved pipeline bubble simulator (<code>v1.0.0</code>).</p>
+          <p>ZeRO-1/2/3 &amp; FSDP + TP + PP memory sharding, Ring Attention Context Parallelism overlap, NCCL ring collectives, and GPipe/1F1B/Interleaved pipeline bubbles (<code>v1.1.0</code>).</p>
           <div class="links">
             <a href="https://faisal37990.github.io/distributed-training-parallelism-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/distributed-training-parallelism-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
@@ -458,10 +458,19 @@
         <article class="card">
           <span class="badge">Agent Memory Eval · Studio #44</span>
           <h3>Agent Memory &amp; Temporal Retrieval Eval Bench (<code>membench</code>)</h3>
-          <p>ACT-R base-level activation &amp; Ebbinghaus decay re-ranking, temporal fact-superseding &amp; contradiction-leak auditing, and strict multi-hop retrieval chain completeness (<code>v1.0.0</code>).</p>
+          <p>ACT-R/Ebbinghaus decay re-ranking, temporal fact-superseding &amp; contradiction-leak auditing, episodic consolidation fidelity, and multi-hop chain recall (<code>v1.1.0</code>).</p>
           <div class="links">
             <a href="https://faisal37990.github.io/agent-memory-retrieval-eval-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/agent-memory-retrieval-eval-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">MoE GPU Systems · Studio #45</span>
+          <h3>MoE Routing &amp; Expert Parallelism Bench (<code>moebench</code>)</h3>
+          <p>Zipfian top-k token drops &amp; Switch aux loss, DeepSeek-V3 auxiliary-loss-free bias balancing, EP All-to-All dispatch/combine latency, and active-vs-total HBM residency (<code>v1.1.0</code>).</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/gpu-moe-routing-capacity-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/gpu-moe-routing-capacity-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
           </div>
         </article>
 
@@ -1089,6 +1098,22 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p>Validating 420+ lines of <code>cftime</code> type stubs against compiled Cython binaries via <code>mypy --strict</code>, <code>mypy.stubtest</code>, and wheel inspection.</p>
           <div class="links">
             <a href="articles/cftime-pep561-cython-type-stubs-and-stubtest.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">MoE Systems · moebench</span>
+          <h3>Mixture-of-Experts Systems Math: Token Drops, EP All-to-All &amp; HBM Sparsity</h3>
+          <p>Modeling Zipfian routing overflow, Switch auxiliary loss, DeepSeek-V3 bias balancing, and NVLink vs InfiniBand EP All-to-All dispatch bottlenecks.</p>
+          <div class="links">
+            <a href="articles/moe-routing-capacity-drops-and-ep-all-to-all.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Cloud Distributed · dask/dask-gateway</span>
+          <h3>Why CPython's <code>atexit</code> Kills <code>aiohttp</code> DNS Resolution (#954)</h3>
+          <p>Fixing cloud cluster billing leaks in <code>dask-gateway</code> via a cookie-preserving synchronous <code>socket.getaddrinfo</code> fallback resolver during interpreter shutdown.</p>
+          <div class="links">
+            <a href="articles/dask-gateway-atexit-sync-dns-fallback.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>
