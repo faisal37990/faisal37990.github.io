@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Iceberg &amp; Delta Compaction: FFD Bin-Packing, 2D Z-Order Pruning &amp; Snapshot FinOps — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://faisal37990.github.io/streaming-lakehouse-compaction-bench/">Interactive Studio #37</a> · <a href="https://github.com/faisal37990/streaming-lakehouse-compaction-bench">GitHub Repo (compactbench)</a></p>
+  <h1>Iceberg &amp; Delta Compaction: FFD Bin-Packing, 2D Z-Order Pruning &amp; Snapshot FinOps</h1>
+  <div class="meta">Faisal Sharif · Lakehouse Storage &amp; Data Engineering · December 2026</div>
+
+  <p>Streaming ingestion into Apache Iceberg or Delta Lake creates thousands of small Parquet files per day, inflating metadata scans, cloud <code>GET</code> request charges, and stale snapshot retention bills. <code>compactbench</code> provides deterministic models for the three core table-maintenance levers.</p>
+
+  <h2>1. First-Fit-Decreasing vs Greedy Compaction</h2>
+  <p>Arrival-order greedy compaction leaves fragmented tail files across partitions; sorting files descending per partition and applying First-Fit-Decreasing bin-packing minimizes output file count and size coefficient of variation at target 128–256 MB Parquet files.</p>
+
+  <h2>2. 2D Z-Order Morton Data-Skipping</h2>
+  <p>On a 100-file partition queried by 2D range predicates (10% selectivity per axis), unsorted arrival files skip nearly 0% of manifests, 1D X-sorting skips ~88%, and 2D Z-Order Morton clustering skips <code>&gt;92%</code> of files—delivering a <code>&gt;10x</code> scan speedup without secondary indexes.</p>
+
+  <h2>3. Snapshot Expiration &amp; Orphan Cleanup FinOps</h2>
+  <pre><code>compactbench binpack --files 60 --target-mb 256
+compactbench pruning --records 8000 --per-file 80 --box 0.10
+compactbench lifecycle --active-tb 100 --churn-pct 5 --retain-days 30 --target-days 7</code></pre>
+  <p>At 5% daily churn on a 100 TB table, retaining 30 days of expired snapshots plus 10% orphan files adds <code>160%</code> storage overhead—trimming retention to 7 days and purging orphans saves <code>&gt;$2,500/month</code> per table.</p>
+</article>
+</body>
+</html>
