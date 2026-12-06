@@ -34,7 +34,7 @@
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
         <div class="kpi-card"><strong>25 PRs</strong><span>Upstream OSS Across 21 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>37 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>38 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -399,6 +399,15 @@
           <div class="links">
             <a href="https://faisal37990.github.io/streaming-lakehouse-compaction-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/streaming-lakehouse-compaction-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">GPU Inference · Studio #38</span>
+          <h3>GPU KV-Cache Quantization &amp; Roofline Bench (<code>kvbench</code>)</h3>
+          <p>PagedAttention <code>FP16</code>/<code>FP8</code>/<code>INT8</code>/<code>INT4-g128</code> HBM sizing across A100/H100/H200/B200, GQA vs DeepSeek MLA decode roofline, and Radix CoW prefix sharing (<code>v1.0.0</code>).</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/kv-cache-quantization-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/kv-cache-quantization-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
           </div>
         </article>
 
@@ -954,6 +963,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p>Adding MS-ERREF <code>0xC000005E</code> and self-registered <code>NoLogonServers</code> exception so <code>smb://</code> &amp; <code>fsspec</code> clients catch Active Directory outages explicitly.</p>
           <div class="links">
             <a href="articles/smbprotocol-status-no-logon-servers.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">LLM Inference · kvbench</span>
+          <h3>GPU KV-Cache Quantization (FP16/FP8/INT4) &amp; Roofline Decode</h3>
+          <p>Quantifying PagedAttention HBM concurrency, DeepSeek MLA compression, and 2.5x decode throughput gains on 4x H100 32k-context workloads.</p>
+          <div class="links">
+            <a href="articles/gpu-kv-cache-quantization-and-roofline-decode.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>
