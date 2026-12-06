@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sanitizing NumPy Array &amp; Scalar GRIB2 Attributes for Zarr JSON Serialization in fsspec/kerchunk (#600) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/fsspec/kerchunk/pull/600">Upstream PR #600</a> · <a href="https://github.com/fsspec/kerchunk/issues/518">Issue #518</a> · <a href="https://gist.github.com/faisal37990/a0dd655ec3b2792efe375ec43cd075a7">Gist #52</a></p>
+  <h1>Sanitizing NumPy Array &amp; Scalar GRIB2 Attributes for Zarr JSON Serialization in <code>fsspec/kerchunk</code></h1>
+  <div class="meta">Faisal Sharif · Cloud-Native Scientific Data &amp; Zarr/Kerchunk · December 2026</div>
+
+  <p>Kerchunk turns legacy binary scientific archives (GRIB2, HDF5, NetCDF) into cloud-native virtual Zarr reference stores without duplicating petabytes of data. However, GRIB2 messages decoded via <code>eccodes</code> / <code>cfgrib</code> frequently expose metadata keys—such as vertical coordinate coefficients (<code>GRIB_pv</code>) and reduced Gaussian grid tables (<code>GRIB_pl</code>)—as <code>numpy.ndarray</code> or NumPy scalar values (<code>np.int64</code>, <code>np.bool_</code>). Passing those directly to <code>zarr</code>'s <code>.attrs.update(...)</code> fails with <code>TypeError: Object of type ndarray is not JSON serializable</code>.</p>
+
+  <h2>The Fix (<a href="https://github.com/fsspec/kerchunk/pull/600">fsspec/kerchunk#600</a>)</h2>
+  <pre><code>def _sanitize_attr_value(value):
+    if isinstance(value, np.ndarray):
+        if value.dtype.kind == "S":
+            return value.astype(str).tolist()
+        return value.tolist()
+    if isinstance(value, np.generic):
+        if isinstance(value, np.bytes_):
+            return value.decode("utf-8", errors="replace")
+        return value.item()
+    if isinstance(value, (list, tuple)):
+        return [_sanitize_attr_value(v) for v in value]
+    if isinstance(value, dict):
+        return {k: _sanitize_attr_value(v) for k, v in value.items()}
+    return value</code></pre>
+  <p>Applying <code>_sanitize_attrs</code> across both <code>_store_array()</code> (array-level metadata for both inline and referenced chunks) and <code>scan_grib()</code> (group-level global attributes) guarantees clean JSON serialization into <code>.zattrs</code> under Zarr v3 without mutating plain Python attribute types.</p>
+</article>
+</body>
+</html>
