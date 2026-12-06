@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>8 PRs</strong><span>Upstream OSS Across 6 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>9 PRs</strong><span>Upstream OSS Across 7 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>21 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -490,6 +490,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/structured-output-and-bfcl-tool-eval.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Google Cloud Storage · gcsfs PR #1244</div>
+          <h3>GCS HNS Consistency: Eliminating Cache-Dependent <code>info()</code> &amp; <code>mv()</code> Drift</h3>
+          <p>How coexisting objects and folders on GCS Hierarchical Namespace buckets flipped <code>info()</code>/<code>mv()</code> across <code>ls()</code> vs. <code>find()</code>—and the fix in <code>fsspec/gcsfs#1244</code>.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/gcsfs-hns-file-folder-dircache-consistency.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -585,6 +595,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Respect Task Priority When Stealing Tasks in <code>WorkStealing</code></h3>
           <p>Replaced unordered <code>set[TaskState]</code> buckets in <code>WorkStealing.stealable</code> with <code>HeapSet(key=operator.attrgetter("priority"))</code> and lazy <code>stealable.sorted()</code> iteration so idle workers steal the highest-priority pending tasks first across resource-restricted and unsaturated workloads.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/distributed/pull/9431" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">fsspec/gcsfs · PR #1244 (Fixes #1123 · Google Cloud Storage HNS)</div>
+          <h3>Keep <code>info()</code> &amp; <code>dircache</code> Consistent for Coexisting File and Folder Names</h3>
+          <p>Aligned cached parent lookups in <code>GCSFileSystem._info()</code> with uncached file-over-directory precedence and keyed <code>_get_dirs_and_update_cache()</code> by <code>(name, type)</code> so <code>info()</code>, <code>isdir()</code>, and HNS <code>mv()</code> behave identically across uncached, <code>ls()</code>, and <code>find()</code> states.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/gcsfs/pull/1244" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>

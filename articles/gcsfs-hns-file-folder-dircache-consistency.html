@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GCS Hierarchical Namespace (HNS): Fixing Cache-Dependent info()/mv() Drift in gcsfs — Faisal Sharif</title>
+  <meta name="description" content="How coexisting objects and folders on Google Cloud Storage HNS buckets caused gcsfs info(), isdir(), and mv() to flip between file and directory depending on ls() vs find()—and the fix in fsspec/gcsfs PR #1244." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Upstream OSS Deep Dive · Google Cloud Storage (gcsfs) · Dec 2026</div>
+      <h1>GCS HNS Consistency: Eliminating Cache-Dependent <code>info()</code> &amp; <code>mv()</code> Drift</h1>
+      <p class="subtitle">Why calling <code>ls()</code> vs. <code>find()</code> flipped <code>mv("run/a", "run/z")</code> between renaming an entire folder and moving a single object on GCS Hierarchical Namespace buckets—and the fix in <code>fsspec/gcsfs#1244</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. The Three-Way Inconsistency on Coexisting Names</h2>
+    <p>On Google Cloud Storage Hierarchical Namespace (HNS) buckets, an object <code>run/a</code> and a folder <code>run/a/</code> can coexist. In <a href="https://github.com/fsspec/gcsfs/issues/1123" target="_blank" rel="noreferrer"><code>fsspec/gcsfs#1123</code></a>, identical bucket contents produced conflicting answers depending on how <code>dircache</code> was populated:</p>
+    <ul>
+      <li><strong>Uncached <code>_info()</code>:</strong> Runs <code>_get_object()</code> and <code>_get_directory_info()</code> in parallel and prefers the file object (<code>type="file"</code>, <code>isdir=False</code>).</li>
+      <li><strong>After <code>ls(run)</code>:</strong> <code>_list_objects()</code> writes <code>pseudodirs + items</code> into <code>dircache[run]</code>, placing the <code>"directory"</code> entry first. <code>_info()</code> returned the first name match—flipping <code>isdir("run/a")</code> to <code>True</code> and routing <code>ExtendedGcsFileSystem._mv()</code> to HNS <code>rename_folder</code> instead of object move.</li>
+      <li><strong>After <code>find(run)</code>:</strong> <code>_get_dirs_and_update_cache()</code> keyed per-parent entries solely by <code>name</code>, silently dropping whichever of the coexisting file or directory appeared second.</li>
+    </ul>
+
+    <h2>2. The Fix in <code>fsspec/gcsfs#1244</code></h2>
+    <pre class="code-block"><code># 1. In GCSFileSystem._info(): prefer non-directory-marker file over directory fallback
+# 2. In GCSFileSystem._get_dirs_and_update_cache(): key by (name, type)
+entry_key = (previous["name"], previous.get("type"))
+if entry_key not in listing:
+    listing[entry_key] = previous</code></pre>
+    <p>Both <code>dircache</code> population paths now preserve coexisting file and directory entries, and <code>_info()</code>, <code>_isdir()</code>, and <code>_mv()</code> behave identically across uncached, <code>ls()</code>, and <code>find()</code> states.</p>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/fsspec/gcsfs/pull/1244" target="_blank" rel="noreferrer">View fsspec/gcsfs PR #1244 &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/gcp-bigquery-elt-pipeline" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GCP BigQuery ELT Kit &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
