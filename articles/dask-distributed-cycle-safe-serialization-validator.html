@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Preventing RecursionError in Distributed Event Serialization (dask/distributed#9432) — Faisal Sharif</title>
+  <meta name="description" content="How self-referential containers crashed Dask Distributed log_event() with RecursionError—and an iterative, cycle-safe, O(V+E) DAG-linear validator fix in dask/distributed PR #9432." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Upstream OSS Deep Dive · Dask Distributed · Dec 2026</div>
+      <h1>Cycle-Safe, DAG-Linear Event Serialization Validation in <code>dask/distributed</code></h1>
+      <p class="subtitle">Why passing a self-referential container to <code>get_worker().log_event()</code> blew Python's recursion stack instead of raising <code>TypeError</code>—and the zero-recursion fix in <code>dask/distributed#9432</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. The Hidden Failure Mode in Recursive Validators</h2>
+    <p>In <a href="https://github.com/dask/distributed/issues/8704" target="_blank" rel="noreferrer"><code>dask/distributed#8704</code></a>, <code>Worker.log_event()</code>, <code>Client.log_event()</code>, and <code>Nanny.log_event()</code> guard msgpack serialization via <code>_is_dumpable(msg)</code> in <code>distributed/protocol/serialize.py</code>. Because both <code>_is_dumpable()</code> and <code>_is_msgpack_serializable()</code> recursed blindly through nested <code>dict</code>/<code>list</code>/<code>tuple</code> containers, a self-referential object (<code>inf = []; inf.append(inf)</code>) triggered a 986-frame <code>RecursionError</code> instead of returning <code>False</code> and raising a clean <code>TypeError</code>.</p>
+
+    <h2>2. Active-Stack Cycle Detection vs. Shared DAG Memoization</h2>
+    <p>A naive permanent <code>visited</code> set breaks legitimate shared-reference DAGs (like <code>[shared, shared]</code>), which <em>are</em> msgpack-serializable. Conversely, tracking only the active path without memoization degrades to exponential $O(2^N)$ time on diamond DAGs. The fix in <a href="https://github.com/dask/distributed/pull/9432" target="_blank" rel="noreferrer"><code>dask/distributed#9432</code></a> uses an iterative DFS helper <code>_is_serializable_structure()</code> combining three invariants:</p>
+    <ul>
+      <li><strong>O(1) Scalar Fast Path:</strong> <code>type(v) in scalar_types</code> returns immediately with zero container allocations for primitive payloads.</li>
+      <li><strong>Active Ancestor Set (<code>active</code>):</strong> Any back-edge to a container currently on the explicit stack returns <code>False</code> in $O(1)$ without touching Python's call stack.</li>
+      <li><strong>Reference-Retaining Memoization (<code>verified[oid] = obj</code>):</strong> Already-verified acyclic containers short-circuit in $O(1)$ linear $O(V+E)$ time while retaining strong references until return so Python cannot reuse <code>id()</code> mid-traversal.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/dask/distributed/pull/9432" target="_blank" rel="noreferrer">View dask/distributed PR #9432 &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>

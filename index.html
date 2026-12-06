@@ -33,8 +33,8 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>9 PRs</strong><span>Upstream OSS Across 7 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>21 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>10 PRs</strong><span>Upstream OSS Across 7 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>22 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -44,9 +44,9 @@
     <section id="projects" class="section">
       <div class="section-header">
         <h2>Flagship Open-Source Repositories</h2>
-        <p>20 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
+        <p>21 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter flagship repositories by domain">
-          <button type="button" class="filter-pill active" data-filter="all">All (20)</button>
+          <button type="button" class="filter-pill active" data-filter="all">All (21)</button>
           <button type="button" class="filter-pill" data-filter="eval">AI Eval &amp; RLVR</button>
           <button type="button" class="filter-pill" data-filter="mcp">MCP &amp; FDE</button>
           <button type="button" class="filter-pill" data-filter="data">Data &amp; Lakehouse</button>
@@ -161,6 +161,16 @@
           <div class="card-footer">
             <span>JSON Schema · BFCL · Agents · Pages</span>
             <a href="https://faisal37990.github.io/structured-output-eval-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">LLM-as-a-Judge · Live Calibration Studio</div>
+          <h3>agent-eval-judge-calibrator</h3>
+          <p>Zero-dependency LLM-judge reliability &amp; debiasing kit (<code>judgecal</code>) implementing Cohen/Fleiss Kappa, A/B position &amp; verbosity bias audits, ECE/Brier calibration, and Rogan-Gladen true pass rates with 95% CIs.</p>
+          <div class="card-footer">
+            <span>Kappa · Rogan-Gladen · Eval · Pages</span>
+            <a href="https://faisal37990.github.io/agent-eval-judge-calibrator/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
@@ -500,6 +510,26 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/gcsfs-hns-file-folder-dircache-consistency.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Dask Distributed · PR #9432</div>
+          <h3>Cycle-Safe, DAG-Linear Event Serialization Validation</h3>
+          <p>Preventing 986-frame <code>RecursionError</code> crashes in <code>log_event()</code> via iterative DFS active-stack cycle detection and reference-retaining DAG memoization (<code>dask/distributed#9432</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-distributed-cycle-safe-serialization-validator.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">LLM-as-a-Judge · Calibration</div>
+          <h3>Debiasing LLM-as-a-Judge Pipelines: Position Bias &amp; Rogan-Gladen Calibration</h3>
+          <p>Recovering unbiased true pass rates with 95% CIs from noisy LLM judges while auditing A/B swap position flips, verbosity bias, and Cohen/Fleiss Kappa (<code>judgecal</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/llm-as-a-judge-calibration-and-rogan-gladen-debiasing.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -601,6 +631,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Keep <code>info()</code> &amp; <code>dircache</code> Consistent for Coexisting File and Folder Names</h3>
           <p>Aligned cached parent lookups in <code>GCSFileSystem._info()</code> with uncached file-over-directory precedence and keyed <code>_get_dirs_and_update_cache()</code> by <code>(name, type)</code> so <code>info()</code>, <code>isdir()</code>, and HNS <code>mv()</code> behave identically across uncached, <code>ls()</code>, and <code>find()</code> states.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/gcsfs/pull/1244" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/distributed · PR #9432 (Closes #8704 · NumFOCUS / Serialization Safety)</div>
+          <h3>Avoid <code>RecursionError</code> in <code>_is_dumpable()</code> &amp; <code>_is_msgpack_serializable()</code> on Cyclic Objects</h3>
+          <p>Replaced recursive container checks with an iterative DFS helper combining O(1) scalar fast paths, active-stack cycle rejection, and reference-retaining O(V+E) DAG memoization so self-referential objects raise <code>TypeError</code> cleanly in <code>log_event()</code> instead of blowing the recursion stack.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/distributed/pull/9432" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
