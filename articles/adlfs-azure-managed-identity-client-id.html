@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixing User-Assigned Managed Identity Auth in Azure adlfs — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/fsspec/adlfs/pull/566">Upstream PR #566</a> · <a href="https://github.com/fsspec/adlfs/issues/411">Issue #411</a></p>
+  <h1>Fixing User-Assigned Managed Identity Auth in Azure <code>adlfs</code></h1>
+  <div class="meta">Faisal Sharif · Multi-Cloud Data Engineering &amp; Open Source · December 2026</div>
+
+  <p>On AzureML Compute Instances and AKS workloads running with User-Assigned Managed Identities (UAMIs), passing <code>storage_options={"account_name": ..., "client_id": uami_id}</code> to <code>fsspec/adlfs</code> crashed with <code>ValueError: secret should be a Microsoft Entra application's client secret</code>.</p>
+
+  <h2>Root Cause</h2>
+  <p>In <code>AzureBlobFileSystem.__init__()</code>, any non-<code>None</code> <code>client_id</code> unconditionally triggered <code>_get_credential_from_service_principal()</code>, which instantiated <code>ClientSecretCredential(tenant_id=None, client_id=..., client_secret=None)</code> even when no service-principal secret or tenant was configured.</p>
+
+  <h2>Clean Credential Routing (<a href="https://github.com/fsspec/adlfs/pull/566">PR #566</a>)</h2>
+  <pre><code># Service Principal when client_id is paired with client_secret or tenant_id
+if self.client_id is not None and (self.client_secret is not None or self.tenant_id is not None):
+    self.credential, self.sync_credential = self._get_credential_from_service_principal()
+
+# User-Assigned Managed Identity when only client_id is passed with anon=False
+if self.credential is None and self.anon is False:
+    default_cred_kwargs = dict(kwargs)
+    if self.client_id is not None and "managed_identity_client_id" not in default_cred_kwargs:
+        default_cred_kwargs["managed_identity_client_id"] = self.client_id
+    self.credential, self.sync_credential = self._get_default_azure_credential(**default_cred_kwargs)</code></pre>
+  <p>Incomplete service-principal configurations still fail loudly with the original error, explicit <code>managed_identity_client_id</code> kwargs retain precedence, and single-argument UAMI setups work out of the box without mutating global <code>AZURE_CLIENT_ID</code> environment variables.</p>
+</article>
+</body>
+</html>

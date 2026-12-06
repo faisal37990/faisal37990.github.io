@@ -33,8 +33,8 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>14 PRs</strong><span>Upstream OSS Across 10 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>28 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>15 PRs</strong><span>Upstream OSS Across 11 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>29 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -44,9 +44,9 @@
     <section id="projects" class="section">
       <div class="section-header">
         <h2>Flagship Open-Source Repositories</h2>
-        <p>27 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
+        <p>28 production-tested Python packages, zero-trust container manifests, and interactive developer studios.</p>
         <div class="filter-bar" id="project-filters" role="group" aria-label="Filter flagship repositories by domain">
-          <button type="button" class="filter-pill active" data-filter="all">All (27)</button>
+          <button type="button" class="filter-pill active" data-filter="all">All (28)</button>
           <button type="button" class="filter-pill" data-filter="eval">AI Eval &amp; RLVR</button>
           <button type="button" class="filter-pill" data-filter="mcp">MCP &amp; FDE</button>
           <button type="button" class="filter-pill" data-filter="data">Data &amp; Lakehouse</button>
@@ -311,6 +311,16 @@
           <div class="card-footer">
             <span>HNSW · Quantization · RAG · Pages</span>
             <a href="https://faisal37990.github.io/vector-index-recall-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">AI FinOps · Live Cost Studio</div>
+          <h3>llm-agent-cost-finops-bench</h3>
+          <p>Zero-dependency Enterprise AI Agent FinOps kit (<code>agentfinops</code>) modeling verifier-gated model cascades, multi-turn prompt-cache TTL eviction waste from slow tool calls, and Modified-Z (MAD) loop circuit breakers.</p>
+          <div class="card-footer">
+            <span>FinOps · Routing · Caching · Pages</span>
+            <a href="https://faisal37990.github.io/llm-agent-cost-finops-bench/" target="_blank" rel="noreferrer">Live Studio &rarr;</a>
           </div>
         </article>
 
@@ -690,6 +700,26 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/dask-jobqueue-runner-shared-kwargs.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Azure Storage · PR #566</div>
+          <h3>Fixing User-Assigned Managed Identity Auth in Azure <code>adlfs</code></h3>
+          <p>Routing single-argument <code>client_id</code> to <code>DefaultAzureCredential(managed_identity_client_id=...)</code> while preserving strict service-principal validation (<code>fsspec/adlfs#566</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/adlfs-azure-managed-identity-client-id.html">Read Article &rarr;</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-tag">AI FinOps · agentfinops</div>
+          <h3>Model Cascades, Prompt-Cache TTL Evictions &amp; Runaway Loop Breakers</h3>
+          <p>Quantifying when slow agent tool calls bust 5-minute prompt caches and spike spend by 1.25&times;, plus quality-constrained cascade routing ROI.</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 4 min read</span>
+            <a href="articles/ai-agent-finops-cascade-routing-and-cache-ttl.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -821,6 +851,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Forward Shared <code>**kwargs</code> in <code>BaseRunner</code> to Scheduler &amp; Worker Options</h3>
           <p>Enabled <code>SLURMRunner(interface="ib0")</code> and other shared <code>Scheduler</code>/<code>Worker</code> kwargs via precedence-preserving non-mutating dict merges in <code>BaseRunner.__init__()</code> and <code>SLURMRunner.__init__()</code> with full async unit tests and docs.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-jobqueue/pull/708" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">fsspec/adlfs · PR #566 (Addresses #411 · Azure Data Lake &amp; Blob Storage)</div>
+          <h3>Support User-Assigned Managed Identity via <code>client_id</code> with <code>DefaultAzureCredential</code></h3>
+          <p>Updated <code>AzureBlobFileSystem.__init__()</code> so passing <code>client_id</code> without <code>client_secret</code>/<code>tenant_id</code> forwards <code>managed_identity_client_id</code> to <code>DefaultAzureCredential</code> instead of crashing in <code>ClientSecretCredential</code>, while preserving strict errors for incomplete service-principal configs.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/adlfs/pull/566" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>

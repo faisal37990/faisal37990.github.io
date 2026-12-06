@@ -176,7 +176,7 @@ function initProjectFilters() {
     eval: /terminal-bench|compactbench|agentic-llm|rlvr|contamination|trace-replay|rag-retrieval|sql-agent|structured-output|judge-calibrator|multi-agent-orchestration|synthetic-data-quality|prompt-injection|vector-index|awesome-terminalbench/i,
     mcp: /mcp|pipeline-diagnostic|fde|rag-retrieval|sql-agent|structured-output|multi-agent-orchestration|prompt-injection/i,
     data: /bigquery|iceberg|cdc|data-contract|pipeline-diagnostic|sql-agent|vector-index/i,
-    infra: /harbor|sandbox-security|serving-slo|scientific-verifier|cuda-hpc|vector-index/i,
+    infra: /harbor|sandbox-security|serving-slo|scientific-verifier|cuda-hpc|vector-index|cost-finops/i,
   };
   bar.querySelectorAll(".filter-pill").forEach((btn) => {
     btn.addEventListener("click", () => {
