@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cutting LLM Agent Latency by 2x With Tool-Calling DAGs, Jittered Retry Budgets &amp; Schema Hygiene — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://faisal37990.github.io/llm-tool-calling-latency-bench/">Interactive Studio #36</a> · <a href="https://github.com/faisal37990/llm-tool-calling-latency-bench">GitHub Repo (toolbench)</a> · <a href="https://gist.github.com/faisal37990/9c5b5c0ebce6060dac76ea146e992bcd">Gist #51</a></p>
+  <h1>Cutting LLM Agent Latency by 2x With Tool-Calling DAGs, Jittered Retry Budgets &amp; Schema Hygiene</h1>
+  <div class="meta">Faisal Sharif · Agentic Systems &amp; Forward-Deployed Engineering · December 2026</div>
+
+  <p>In real-world enterprise LLM agents, model inference is frequently only half of end-to-end P95 latency. The rest disappears into three avoidable bottlenecks: serialized read-only tool calls, unjittered retry storms that breach user-facing SLA deadlines, and bloated MCP/OpenAI tool JSON schemas re-sent on every single agent turn.</p>
+
+  <h2>1. Critical-Path Parallel Tool DAGs</h2>
+  <p>Modeling tool calls as a dependency DAG separates true data dependencies (<code>auth &rarr; query_orders</code>) from independent fan-out calls (<code>orders</code>, <code>tickets</code>, <code>billing</code>). On a 6-tool support workflow, list-scheduling with a 4-worker cap cuts mean latency from <code>1500 ms</code> to <code>770 ms</code> (<code>1.95x</code>) and P95 from <code>2160 ms</code> to <code>1294 ms</code> while flagging redundant duplicate <code>cache_key</code> calls.</p>
+
+  <h2>2. Retry Jitter &amp; Hard End-to-End SLA Budgets</h2>
+  <p>Fixed and plain exponential backoff synchronize retries into a Herfindahl collision index of <code>1.0</code>—creating thundering herds against flaky downstream APIs. Switching to <code>full_jitter</code> or <code>decorrelated_jitter</code> under a hard per-turn SLA budget slashes collision concentration below <code>0.45</code> while cutting wasted attempts after the user's SLA window has already expired.</p>
+
+  <h2>3. Multi-Turn Tool Schema Token Tax</h2>
+  <pre><code>pip install -e .
+toolbench dag --workers 4 --trials 400
+toolbench retry --fail-prob 0.25 --sla-ms 1200
+toolbench schema --turns 10</code></pre>
+  <p>Registering 18 verbose tools (~190 tokens each) across a 10-turn trajectory silently burns <code>34,200</code> prompt tokens before a single user message is read. <code>toolbench schema</code> enforces strict-mode rules (<code>TOOL001</code>–<code>TOOL005</code>) including duplicate names, missing <code>additionalProperties: false</code>, and phantom required keys.</p>
+</article>
+</body>
+</html>
