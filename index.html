@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>11 PRs</strong><span>Upstream OSS Across 8 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>12 PRs</strong><span>Upstream OSS Across 9 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>26 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -620,6 +620,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/agent-sandbox-isolation-and-symlink-escape-auditing.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Dask-Jobqueue · PR #707</div>
+          <h3>Configurable HPC Job-ID Regex Parsing Behind Verbose <code>qsub</code> Wrappers</h3>
+          <p>Allowing HPC PBS/SLURM/HTCondor clusters to configure <code>job_id_regexp</code> via kwargs, <code>jobqueue.yaml</code>, or env vars with zero certified-code changes (<code>dask/dask-jobqueue#707</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-jobqueue-configurable-job-id-regexp.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -733,6 +743,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Fix <code>log_loss</code> for Mixed Dask Series/DataFrame/Array Inputs &amp; Unequal Partitions</h3>
           <p>Normalized Dask Series/DataFrame inputs via <code>.to_dask_array()</code>, replaced <code>.reshape(-1, 1)</code> with lazy <code>[:, None]</code> for unknown chunks, weighted normalized per-block means by per-block sample counts, and re-enabled <code>test_log_loss</code> for scikit-learn &ge;1.6.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-ml/pull/1032" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-jobqueue · PR #707 (Closes #699 · NumFOCUS / HPC Scheduling)</div>
+          <h3>Allow Configuring <code>job_id_regexp</code> via Keyword Argument or <code>dask.config</code></h3>
+          <p>Made HPC job-ID regex parsing configurable via <code>job_id_regexp</code>, <code>jobqueue.&lt;cluster&gt;.job-id-regexp</code> in <code>jobqueue.yaml</code>, and environment variables across all 8 cluster backends while preserving subclass defaults (<code>OARJob</code>, <code>HTCondorJob</code>).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-jobqueue/pull/707" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>

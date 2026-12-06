@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Configurable HPC Job-ID Parsing in dask-jobqueue (PR #707) — Faisal Sharif</title>
+  <meta name="description" content="How site-specific qsub/sbatch wrappers break default job_id_regexp parsing on HPC clusters—and the zero-code-change config & kwarg fix in dask/dask-jobqueue PR #707." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Upstream OSS Deep Dive · Dask-Jobqueue · Dec 2026</div>
+      <h1>Configurable HPC Job-ID Regex Parsing in <code>dask/dask-jobqueue</code></h1>
+      <p class="subtitle">Fixing PBS/SLURM/HTCondor job-ID extraction behind verbose HPC <code>qsub</code> wrappers via <code>job_id_regexp</code> &amp; <code>dask.config</code> in <code>dask/dask-jobqueue#707</code>.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. When HPC Wrappers Break <code>(?P&lt;job_id&gt;\d+)</code></h2>
+    <p>On production scientific-computing clusters (PBS, SLURM, SGE, Moab, LSF), sites frequently wrap <code>qsub</code> or <code>sbatch</code> with prologue scripts that log environment setup lines before submitting the batch job (e.g., <code>Wrapper v2.4: step 1 of 3\n654321.admin01</code>). Because <code>Job._job_id_from_submit_output()</code> ran <code>re.search(r"(?P&lt;job_id&gt;\d+)", out)</code> against a hardcoded class attribute, it matched <code>"2"</code> from the wrapper preamble instead of <code>"654321"</code>—breaking worker tracking and <code>qdel</code> cancellation.</p>
+
+    <h2>2. Clean Site-Level Configuration in <code>dask/dask-jobqueue#707</code></h2>
+    <ul>
+      <li><strong>Zero-Recertification Config Support:</strong> Exposes <code>jobqueue.&lt;cluster&gt;.job-id-regexp</code> across all 8 cluster sections in <code>jobqueue.yaml</code> and environment variables (<code>DASK_JOBQUEUE__PBS__JOB_ID_REGEXP</code>), so certified HPC workflows need zero Python source edits.</li>
+      <li><strong>Explicit Keyword Override:</strong> Adds <code>job_id_regexp=None</code> to <code>Job.__init__</code> (automatically forwarded by every <code>JobQueueCluster</code>) with kwarg &gt; config &gt; subclass default precedence.</li>
+      <li><strong>Full Subclass Compatibility:</strong> Preserves <code>OARJob</code>'s <code>OAR_JOB_ID=(?P&lt;job_id&gt;\d+)</code> and <code>HTCondorJob</code>'s default <code>submitted to cluster (\d+)</code> while allowing explicit overrides on all schedulers.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://github.com/dask/dask-jobqueue/pull/707" target="_blank" rel="noreferrer">View dask/dask-jobqueue PR #707 &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
