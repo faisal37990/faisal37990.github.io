@@ -33,8 +33,8 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>26 PRs</strong><span>Upstream OSS Across 22 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>41 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>27 PRs</strong><span>Upstream OSS Across 23 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>44 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -431,10 +431,37 @@
         <article class="card">
           <span class="badge">Scientific Computing · Studio #41</span>
           <h3>Scientific PDE Solver Verification &amp; ASME V&amp;V 20 Bench (<code>pdebench</code>)</h3>
-          <p>Three-grid Roache GCI &amp; Richardson extrapolation, 1D/2D/3D CFL/Fourier/Peclet stability auditing, and discrete conservation + worst-ratio diagnostics (<code>v1.0.0</code>).</p>
+          <p>Three-grid Roache GCI &amp; Richardson extrapolation, MMS order-of-accuracy regression, 1D/2D/3D CFL/Fourier/Peclet stability auditing, and discrete conservation diagnostics (<code>v1.1.0</code>).</p>
           <div class="links">
             <a href="https://faisal37990.github.io/scientific-pde-solver-verification-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
             <a href="https://github.com/faisal37990/scientific-pde-solver-verification-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">CUDA &amp; GPU Systems · Studio #42</span>
+          <h3>CUDA Tensor Core &amp; FlashAttention Roofline Bench (<code>tcbench</code>)</h3>
+          <p>Tensor Core GEMM ridge points &amp; CTA wave-quantization cliffs, FlashAttention-2/3 SRAM tiling HBM I/O reduction, and 256-register CUDA SM warp occupancy calculator (<code>v1.0.0</code>).</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/cuda-tensor-core-roofline-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/cuda-tensor-core-roofline-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Distributed Training · Studio #43</span>
+          <h3>3D Distributed Training Parallelism Bench (<code>parabench</code>)</h3>
+          <p>Mixed-precision AdamW ZeRO-1/2/3 &amp; FSDP + TP + PP memory sharding, NCCL ring collective overlap over NVLink/InfiniBand, and GPipe/1F1B/Interleaved pipeline bubble simulator (<code>v1.0.0</code>).</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/distributed-training-parallelism-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/distributed-training-parallelism-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Agent Memory Eval · Studio #44</span>
+          <h3>Agent Memory &amp; Temporal Retrieval Eval Bench (<code>membench</code>)</h3>
+          <p>ACT-R base-level activation &amp; Ebbinghaus decay re-ranking, temporal fact-superseding &amp; contradiction-leak auditing, and strict multi-hop retrieval chain completeness (<code>v1.0.0</code>).</p>
+          <div class="links">
+            <a href="https://faisal37990.github.io/agent-memory-retrieval-eval-bench/" target="_blank" rel="noreferrer">Open Live Studio &rarr;</a>
+            <a href="https://github.com/faisal37990/agent-memory-retrieval-eval-bench" target="_blank" rel="noreferrer">GitHub Repo &rarr;</a>
           </div>
         </article>
 
@@ -1030,6 +1057,38 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p>Anchoring scientific benchmark tolerances to 3-grid Richardson continuum extrapolation, CFL/Fourier/Peclet bounds, and discrete conservation residuals.</p>
           <div class="links">
             <a href="articles/asme-vv20-roache-gci-and-pde-stability.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">CUDA &amp; GPU Systems · tcbench</span>
+          <h3>CUDA Tensor Core Wave Quantization, FlashAttention-3 SRAM &amp; SM Occupancy</h3>
+          <p>Why 144 CTAs cut H100 FP8 throughput nearly in half via wave-quantization tail cliffs, plus FlashAttention SRAM tiling and 256-register warp occupancy math.</p>
+          <div class="links">
+            <a href="articles/cuda-tensor-core-wave-quantization-and-flash-attention.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Distributed Training · parabench</span>
+          <h3>3D LLM Parallelism: ZeRO-3/FSDP Sharding, NCCL Overlap &amp; Interleaved 1F1B</h3>
+          <p>Exact mixed-precision AdamW memory sharding boundaries, NVLink vs InfiniBand ring collective exposure, and Interleaved 1F1B bubble reductions.</p>
+          <div class="links">
+            <a href="articles/distributed-3d-parallelism-zero-fsdp-and-1f1b.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Agentic Memory · membench</span>
+          <h3>Evaluating Long-Horizon Agent Memory: ACT-R Decay &amp; Temporal Conflicts</h3>
+          <p>Catching stale citations and contradiction leaks with hybrid Ebbinghaus decay re-ranking, temporal superseding audits, and multi-hop chain recall.</p>
+          <div class="links">
+            <a href="articles/agent-memory-decay-temporal-conflicts-and-multihop.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <span class="badge">Scientific Python · Unidata/cftime</span>
+          <h3>Shipping Zero-Mismatch PEP 561 Type Stubs for Cython Extensions (#447)</h3>
+          <p>Validating 420+ lines of <code>cftime</code> type stubs against compiled Cython binaries via <code>mypy --strict</code>, <code>mypy.stubtest</code>, and wheel inspection.</p>
+          <div class="links">
+            <a href="articles/cftime-pep561-cython-type-stubs-and-stubtest.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>

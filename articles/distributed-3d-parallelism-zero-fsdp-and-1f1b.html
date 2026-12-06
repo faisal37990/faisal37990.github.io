@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>3D Distributed LLM Training Parallelism: ZeRO-3/FSDP Sharding, NCCL Collectives &amp; Interleaved 1F1B — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://faisal37990.github.io/distributed-training-parallelism-bench/">Interactive Studio #43</a> · <a href="https://github.com/faisal37990/distributed-training-parallelism-bench">GitHub Repo (parabench)</a> · <a href="https://gist.github.com/faisal37990/d3414e013d6e6a7e360bb540a9f78ddf">Gist #62</a></p>
+  <h1>3D Distributed LLM Training Parallelism: ZeRO-3/FSDP Sharding, NCCL Collectives &amp; Interleaved 1F1B</h1>
+  <div class="meta">Faisal Sharif · Distributed AI Systems &amp; GPU Cluster Engineering · December 2026</div>
+
+  <p>Training 70B–405B models efficiently requires balancing three orthogonal constraints simultaneously: HBM capacity per rank under mixed-precision AdamW (16 bytes/parameter unsharded), collective bus bandwidth across NVLink vs InfiniBand, and pipeline schedule bubbles.</p>
+
+  <h2>1. Exact ZeRO-1/2/3 &amp; FSDP Sharding vs OOM Boundaries</h2>
+  <p>Across <code>DP=8, TP=8, PP=1</code> (64 GPUs) for a 70B model, unsharded DDP consumes <code>130+ GB</code> per GPU (OOM on 80 GB H100s), whereas ZeRO-3 / FSDP shards weights, gradients, and FP32 AdamW states across the DP group down to <code>~19 GB</code> per GPU with activation checkpointing.</p>
+
+  <h2>2. Ring Collectives &amp; Interleaved 1F1B Bubbles</h2>
+  <pre><code>parabench memory --params-b 70 --dp 8 --tp 8 --pp 2 --zero 3
+parabench comms --collective all_reduce --world-size 8 --payload-gb 2.0 --bw-gb-s 450
+parabench pipeline --stages 8 --microbatches 32 --virtual-chunks 4</code></pre>
+  <p>Switching from GPipe to 1F1B drops peak in-flight microbatch activations from <code>m</code> to <code>min(p, m)</code>; adding <code>v = 4</code> interleaved virtual pipeline chunks shrinks an 8-stage pipeline bubble from <code>17.9%</code> down to <code>5.2%</code>.</p>
+</article>
+</body>
+</html>
