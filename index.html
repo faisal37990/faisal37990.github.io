@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>24 PRs</strong><span>Upstream OSS Across 20 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>25 PRs</strong><span>Upstream OSS Across 21 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>37 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -948,6 +948,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/universal-pathlib-storage-options-object-store.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="card">
+          <span class="badge">Enterprise Storage · jborean93/smbprotocol</span>
+          <h3>Typed SMB2/3 Dispatch for <code>STATUS_NO_LOGON_SERVERS</code> (#373)</h3>
+          <p>Adding MS-ERREF <code>0xC000005E</code> and self-registered <code>NoLogonServers</code> exception so <code>smb://</code> &amp; <code>fsspec</code> clients catch Active Directory outages explicitly.</p>
+          <div class="links">
+            <a href="articles/smbprotocol-status-no-logon-servers.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1139,6 +1147,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h4>Custom Read-Only <code>StorageOptions</code> Mapping With <code>to_unchained()</code> &amp; <code>to_object_store()</code></h4>
           <p>Replaced <code>MappingProxyType</code> on <code>UPath.storage_options</code> with a drop-in read-only <code>StorageOptions</code> mapping adding pretty <code>__repr__</code>, per-protocol unchaining for <code>fsspec.open()</code>, and Rust <code>object_store</code> translation for S3/GCS/Azure (447/447 tests green).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/universal_pathlib/pull/619" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">jborean93/smbprotocol · PR #373 (Closes #324 · 25th PR / 21st Tier-1 Repo)</div>
+          <h4>Add <code>STATUS_NO_LOGON_SERVERS</code> (<code>0xC000005E</code>) &amp; <code>NoLogonServers</code> Exception</h4>
+          <p>Added MS-ERREF <code>NtStatus.STATUS_NO_LOGON_SERVERS</code> and metaclass-registered <code>NoLogonServers(SMBResponseException)</code> with dispatch &amp; instantiation tests (241/241 unit tests green).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/jborean93/smbprotocol/pull/373" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
