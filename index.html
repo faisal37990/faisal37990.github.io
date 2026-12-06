@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>21 PRs</strong><span>Upstream OSS Across 17 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>22 PRs</strong><span>Upstream OSS Across 18 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>35 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -890,6 +890,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/rubric-sensitivity-hard-gates-and-cronbach-alpha.html">Read Article &rarr;</a>
           </div>
         </article>
+        <article class="card">
+          <span class="badge">Distributed Storage · dask/zict</span>
+          <h3>Optional <code>fsspec</code> Backends for <code>zict.File</code> (#115)</h3>
+          <p>Adding lazy <code>fsspec</code> URL, <code>fs</code>, and <code>storage_options</code> support to <code>zict.File</code> with zero local-path overhead and writeable <code>bytearray</code> reads.</p>
+          <div class="links">
+            <a href="articles/zict-file-fsspec-backend.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -1063,6 +1071,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Add Optional Deprecation Warning Parameter to <code>AliasSource</code></h3>
           <p>Added <code>warning: str | None = None</code> to <code>AliasSource.__init__()</code> so catalog maintainers can rename datasets without breaking downstream consumers while emitting a <code>DeprecationWarning</code> when deprecated YAML alias entries are opened (5/5 unit &amp; catalog tests passing).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/intake/intake/pull/903" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/zict · PR #115 (Closes #112 · Distributed Spill Storage)</div>
+          <h4>Optional <code>fsspec</code> Backend Support in <code>zict.File</code></h4>
+          <p>Added lazy <code>fsspec</code> URL, explicit <code>fs</code>, and <code>storage_options</code> support to <code>zict.File</code> while preserving zero optional-dependency runtime cost for local directories; 518/518 tests pass with and without <code>fsspec</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/zict/pull/115" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
