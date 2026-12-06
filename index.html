@@ -459,6 +459,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p>Added dialect-level <code>type_aliases</code>, default-parameter equivalence, and <code>fixed_scale_types</code> to <code>SchemaDiffer</code>, eliminating false destructive drops on Snowflake integer synonyms while preventing invalid in-place scale alterations (Snowflake error <code>040052</code>).</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/SQLMesh/sqlmesh/pull/6326" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask · PR #12832 (Closes #11922 · NumFOCUS / Scientific Python)</div>
+          <h3>Add Materialization Dunder Methods to Query-Planning <code>dask.array</code></h3>
+          <p>Implemented <code>__array__</code>, <code>__bool__</code>, <code>__int__</code>, <code>__float__</code>, <code>__complex__</code>, <code>__index__</code>, and <code>__array_priority__</code> on <code>dask.array._array_expr._collection.Array</code> with cross-mode parity tests so <code>np.asarray(a)</code> and scalar coercions match legacy <code>dask.array</code>.</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask/pull/12832" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
       </div>
     </section>
 
