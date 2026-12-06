@@ -97,6 +97,40 @@ function updateCompactBench() {
   document.getElementById(id).addEventListener("input", updateCompactBench);
 });
 
+function updateBigQueryGuard() {
+  const sql = document.getElementById("bq-sql").value || "";
+  const scanGb = Math.max(0, parseFloat(document.getElementById("bq-gb").value || "0"));
+  const capUsd = Math.max(0, parseFloat(document.getElementById("bq-cap").value || "5"));
+  const costUsd = (scanGb / 1024) * 6.25;
+  const issues = [];
+
+  if (/\bSELECT\s+\*/i.test(sql)) {
+    issues.push("[HIGH] SELECT * scans every column; project only required fields.");
+  }
+  if (/\bCROSS\s+JOIN\b/i.test(sql)) {
+    issues.push("[HIGH] CROSS JOIN detected; verify row cardinality or use an equi-join.");
+  }
+  const hasWhere = /\bWHERE\b/i.test(sql);
+  const hasPartition = /\b(_PARTITIONDATE|_PARTITIONTIME|DATE\(|TIMESTAMP|event_date|valid_from|ingest_ts)\b/i.test(sql);
+  if (!hasWhere || !hasPartition) {
+    issues.push("[MEDIUM] Missing partition-pruning predicate in WHERE clause.");
+  }
+  if (costUsd > capUsd) {
+    issues.push(`[CRITICAL] Dry-run scan ($${costUsd.toFixed(4)}) exceeds $${capUsd.toFixed(2)} cap.`);
+  }
+
+  const passed = issues.filter((i) => i.startsWith("[HIGH]") || i.startsWith("[CRITICAL]")).length === 0;
+  document.getElementById("bq-cost").textContent = `$${costUsd.toFixed(4)}`;
+  document.getElementById("bq-status").textContent = passed ? "PASS" : "BLOCK";
+  document.getElementById("bq-flags").textContent = String(issues.length);
+  document.getElementById("bq-report").textContent = issues.length ? issues.join("\n") : "All FinOps & partition-pruning checks passed.";
+}
+
+["bq-sql", "bq-gb", "bq-cap"].forEach((id) => {
+  document.getElementById(id).addEventListener("input", updateBigQueryGuard);
+});
+
 updateRubric();
 updatePassK();
 updateCompactBench();
+updateBigQueryGuard();
