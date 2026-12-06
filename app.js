@@ -167,3 +167,28 @@ updatePassK();
 updateCompactBench();
 updateBigQueryGuard();
 updateGCI();
+
+function initProjectFilters() {
+  const bar = document.getElementById("project-filters");
+  if (!bar) return;
+  const cards = Array.from(document.querySelectorAll("#projects .card-grid .card"));
+  const buckets = {
+    eval: /terminal-bench|compactbench|agentic-llm|rlvr|contamination|trace-replay|awesome-terminalbench/i,
+    mcp: /mcp|pipeline-diagnostic|fde/i,
+    data: /bigquery|iceberg|cdc|pipeline-diagnostic/i,
+    infra: /harbor|serving-slo|scientific-verifier|cuda-hpc/i,
+  };
+  bar.querySelectorAll(".filter-pill").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      bar.querySelectorAll(".filter-pill").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const mode = btn.getAttribute("data-filter") || "all";
+      cards.forEach((card) => {
+        const title = (card.querySelector("h3") || {}).textContent || "";
+        const show = mode === "all" || (buckets[mode] && buckets[mode].test(title));
+        card.style.display = show ? "" : "none";
+      });
+    });
+  });
+}
+initProjectFilters();
