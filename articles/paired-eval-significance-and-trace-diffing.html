@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paired Eval Significance: Exact McNemar Tests, Wilson CIs &amp; Trace Diffing — Faisal Sharif</title>
+  <meta name="description" content="Why headline Pass@1 deltas on 20-50 task agent benchmarks often reflect noise—and how exact two-sided McNemar tests, 95% Wilson CIs, and first-step trajectory diffing separate real gains from variance." />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="hero" style="padding-bottom:2.25rem;">
+    <nav class="nav" style="margin-bottom:2rem;">
+      <a class="logo" href="../index.html" style="color:var(--text);">FS<span>.ai</span></a>
+      <div class="nav-links">
+        <a href="../index.html#projects">Open Source</a>
+        <a href="../index.html#calculator">Eval Lab</a>
+        <a href="../index.html#articles">Articles</a>
+        <a href="https://github.com/faisal37990" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </nav>
+    <div class="hero-content">
+      <div class="pill">Engineering Deep Dive · AI Evaluation Statistics &amp; Trace Debugging · Dec 2026</div>
+      <h1>Paired Eval Significance: Exact McNemar Tests &amp; Trajectory Diffing</h1>
+      <p class="subtitle">Why comparing two models on a 30-task agent benchmark by raw Pass@1 delta misleads—and how exact binomial McNemar p-values, Wilson score intervals, and automated failure-mode classification make eval reports rigorous.</p>
+    </div>
+  </header>
+
+  <main class="section article-body">
+    <h2>1. Why Unpaired Error Bars Hide Paired Signal</h2>
+    <p>When Model A and Model B are evaluated on the <em>exact same</em> set of TerminalBench or Inspect AI tasks, their outcomes are paired—not independent. Looking only at overlapping marginal confidence intervals misses consistent per-task wins, while celebrating a +8% headline gain driven by 3 discordant tasks mistakes noise for progress.</p>
+    <p>In <a href="https://github.com/faisal37990/agent-trace-replay-debugger" target="_blank" rel="noreferrer"><code>agent-trace-replay-debugger</code> (<code>tracereplay</code>)</a>, paired outcomes are decomposed into discordant pairs (<code>a_only</code> vs. <code>b_only</code>) and evaluated with the <strong>exact two-sided McNemar binomial test</strong>:</p>
+    <pre class="code-block"><code>n = a_only + b_only
+k = min(a_only, b_only)
+p_value = min(1.0, 2.0 * sum(math.comb(n, i) for i in range(k + 1)) / (2 ** n))</code></pre>
+
+    <h2>2. First-Step Trajectory Diffing &amp; Automated Failure Taxonomy</h2>
+    <ul>
+      <li><strong>Pinpoint the exact divergence step:</strong> Instead of skimming 100-turn JSON transcripts, <code>tracereplay diff</code> finds the exact tool-call index where a passing rollout diverged from a failing baseline and reports token delta.</li>
+      <li><strong>Separate near-misses from real failures:</strong> Combining tool-loop detection (<code>&ge;3</code> identical calls), hallucinated-tool checks, and <code>VERIFIER_DIAGNOSTIC</code> worst-ratio thresholds (<code>&le;5x</code> near-miss vs. <code>&ge;100x</code> fundamental error) turns raw logs into actionable debugging queues.</li>
+    </ul>
+
+    <p style="margin-top:1.5rem;">
+      <a class="btn-primary" href="https://faisal37990.github.io/agent-trace-replay-debugger/" target="_blank" rel="noreferrer">Launch Trace Replay &amp; McNemar Studio &rarr;</a>
+      <a class="btn-primary" href="https://github.com/faisal37990/agent-trace-replay-debugger" target="_blank" rel="noreferrer" style="margin-left:0.5rem;">View GitHub Repo &rarr;</a>
+      <a class="btn-secondary" href="../index.html" style="margin-left:0.5rem;">&larr; Back to Portfolio</a>
+    </p>
+  </main>
+
+  <footer>
+    <p>&copy; 2026 Faisal Sharif · <a href="../index.html">faisal37990.github.io</a></p>
+  </footer>
+</body>
+</html>
