@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Non-Breaking Data Catalog Migrations With Deprecation Warnings in intake/intake (#903) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/intake/intake/pull/903">Upstream PR #903</a> · <a href="https://github.com/intake/intake/issues/775">Issue #775</a></p>
+  <h1>Non-Breaking Data Catalog Migrations With Deprecation Warnings in <code>intake/intake</code></h1>
+  <div class="meta">Faisal Sharif · Data Catalogs &amp; Schema Evolution · December 2026</div>
+
+  <p>Renaming or relocating datasets in shared enterprise YAML catalogs often forces a painful choice between silently keeping legacy names alive forever or breaking downstream notebooks immediately. In <code>intake/intake</code>, <code>AliasSource</code> preserved compatibility across renames but had no built-in way to notify consumers when a legacy alias was accessed.</p>
+
+  <h2>The Fix (<a href="https://github.com/intake/intake/pull/903">intake/intake#903</a>)</h2>
+  <pre><code>sources:
+  new_data:
+    driver: csv
+    args:
+      urlpath: "{{ CATALOG_DIR }}/data.csv"
+  old_data:
+    driver: intake.source.derived.AliasSource
+    args:
+      target: new_data
+      warning: "old_data has been renamed to new_data"</code></pre>
+  <p>Opening the catalog stays completely quiet; accessing <code>cat.old_data</code> emits a targeted <code>DeprecationWarning</code> while still resolving and reading <code>new_data</code> seamlessly.</p>
+</article>
+</body>
+</html>
