@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modernizing Dask-GLM L-BFGS: Nested Fuse Config &amp; SciPy 1.17+ Compatibility — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/dask/dask-glm/pull/115">Upstream PR #115</a> · <a href="https://github.com/dask/dask-glm/issues/96">Issue #96</a></p>
+  <h1>Modernizing <code>dask-glm</code> L-BFGS: Nested Fuse Config &amp; SciPy 1.17+ Compatibility</h1>
+  <div class="meta">Faisal Sharif · Distributed Scientific Computing &amp; Dask · December 2026</div>
+
+  <p>Running distributed generalized linear models via <code>dask_glm.algorithms.lbfgs()</code> on modern Python scientific stacks hit two compounding ecosystem regressions: a deprecated flat Dask config key and a hard <code>TypeError</code> on SciPy &ge;1.17 where <code>scipy.optimize.fmin_l_bfgs_b</code> removed the legacy <code>iprint</code> keyword argument.</p>
+
+  <h2>Root Causes</h2>
+  <p>First, <code>lbfgs()</code> called <code>dask.config.set(fuse_ave_width=0)</code>, emitting a <code>FutureWarning</code> on every optimization call because Dask migrated fusion controls to the nested <code>optimization.fuse.ave-width</code> namespace. Second, passing <code>iprint=2 * verbose - 1</code> unconditionally raised <code>TypeError: fmin_l_bfgs_b() got an unexpected keyword argument 'iprint'</code> on SciPy 1.17+/1.18+ (and deprecation noise on SciPy 1.15–1.16).</p>
+
+  <h2>The Fix (<a href="https://github.com/dask/dask-glm/pull/115">dask/dask-glm#115</a>)</h2>
+  <pre><code>import inspect
+from scipy.optimize import fmin_l_bfgs_b
+
+opt_kwargs = {"maxiter": max_iter}
+if verbose and "iprint" in inspect.signature(fmin_l_bfgs_b).parameters:
+    opt_kwargs["iprint"] = 2 * verbose - 1
+
+with dask.config.set({"optimization.fuse.ave-width": 0}):
+    out = fmin_l_bfgs_b(f, beta, fprime=g, **opt_kwargs)</code></pre>
+  <p>All 19 distributed and NumPy tests across Logistic, Normal, and Poisson families now pass warning-free on Dask 2026.11 and SciPy 1.18, including a regression test asserting zero deprecated-config <code>FutureWarning</code> emissions.</p>
+</article>
+</body>
+</html>

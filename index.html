@@ -33,7 +33,7 @@
       </div>
       <div class="kpi-grid">
         <div class="kpi-card"><strong>45+</strong><span>TerminalBench 3–5 Environments</span></div>
-        <div class="kpi-card"><strong>16 PRs</strong><span>Upstream OSS Across 12 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>17 PRs</strong><span>Upstream OSS Across 13 Tier-1 Repos</span></div>
         <div class="kpi-card"><strong>31 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
@@ -760,6 +760,16 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
             <a href="articles/ai-eval-statistical-power-and-cluster-error-bars.html">Read Article &rarr;</a>
           </div>
         </article>
+
+        <article class="card">
+          <div class="card-tag">Dask-GLM · PR #115</div>
+          <h3>Modernizing <code>dask-glm</code> L-BFGS for Nested Dask Config &amp; SciPy 1.17+</h3>
+          <p>Migrating deprecated <code>fuse_ave_width=0</code> to <code>optimization.fuse.ave-width</code> and guarding SciPy's removed <code>iprint</code> kwarg across distributed Logistic, Normal, and Poisson GLMs (<code>dask/dask-glm#115</code>).</p>
+          <div class="card-footer">
+            <span>Dec 2026 · 3 min read</span>
+            <a href="articles/dask-glm-lbfgs-config-and-scipy-compat.html">Read Article &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -903,6 +913,12 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <h3>Avoid <code>CreateBucket</code> <code>PermissionError</code> in <code>makedirs(exist_ok=True)</code> &amp; Reuse Cached Prefixes</h3>
           <p>Checked non-empty bucket subpaths in <code>self.dircache</code> inside <code>S3FileSystem._mkdir</code> before probing S3 and tolerated <code>PermissionError</code> on <code>makedirs(..., exist_ok=True)</code> so least-privilege cross-account writes proceed cleanly while preserving strict errors for <code>mkdir()</code> and <code>exist_ok=False</code>.</p>
           <p style="margin-top:0.5rem;"><a href="https://github.com/fsspec/s3fs/pull/1108" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">dask/dask-glm · PR #115 (Closes #96 · Distributed Scientific Computing)</div>
+          <h3>Use <code>optimization.fuse.ave-width</code> Config &amp; Guard Removed SciPy <code>iprint</code> in <code>lbfgs</code></h3>
+          <p>Replaced deprecated <code>dask.config.set(fuse_ave_width=0)</code> with <code>optimization.fuse.ave-width</code>, introspected <code>fmin_l_bfgs_b</code> before passing removed <code>iprint</code> on SciPy &ge;1.17, and added a warning-free regression test across Logistic, Normal, and Poisson GLMs (19/19 local tests passing).</p>
+          <p style="margin-top:0.5rem;"><a href="https://github.com/dask/dask-glm/pull/115" target="_blank" rel="noreferrer">View Pull Request on GitHub &rarr;</a></p>
         </div>
       </div>
     </section>
