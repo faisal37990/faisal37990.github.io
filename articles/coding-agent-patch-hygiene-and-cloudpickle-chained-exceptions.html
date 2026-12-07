@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Coding-Agent Patch Hygiene (patchbench) &amp; Cycle-Safe Chained Exceptions in cloudpickle#632 — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/faisal37990/ai-coding-agent-patch-eval-bench">Repo (patchbench v1.1.0)</a> · <a href="https://faisal37990.github.io/ai-coding-agent-patch-eval-bench/">Live Studio #53</a> · <a href="https://github.com/cloudpipe/cloudpickle/pull/632">PR #632 (cloudpickle)</a></p>
+  <h1>SWE-bench &amp; TerminalBench Patch Hygiene (<code>patchbench</code>) &amp; Cycle-Safe Chained Exceptions in <code>cloudpickle#632</code></h1>
+  <div class="meta">Faisal Sharif · Coding-Agent Evaluation &amp; Distributed Python Systems · December 2026</div>
+
+  <p>Two recurring failure modes plague real-world AI coding benchmarks and distributed Python evaluation clusters: (1) coding agents passing brittle single-shot test runs through test-file tampering, bloated diffs, or flaky gates, and (2) distributed worker clusters silently dropping root-cause exception chains across pickle boundaries.</p>
+
+  <h2>1. Deterministic Coding-Agent Patch Auditing (<code>patchbench v1.1.0</code>)</h2>
+  <p>Our 52nd flagship kit, <a href="https://github.com/faisal37990/ai-coding-agent-patch-eval-bench"><code>ai-coding-agent-patch-eval-bench</code></a> (<a href="https://faisal37990.github.io/ai-coding-agent-patch-eval-bench/">Live Studio #53</a>), enforces four deterministic verification layers on every candidate patch:</p>
+  <ul>
+    <li><strong>Unified Diff Anti-Tampering &amp; AST Minimality:</strong> Immediately rejects edits under <code>tests/</code>, catches stray <code>pdb</code>/<code>breakpoint()</code>/<code>print()</code> leaks, bounds churn-to-gold ratios, and compares Python ASTs (<code>ast.dump(..., include_attributes=False)</code>) to separate real logic edits from cosmetic comment/whitespace churn.</li>
+    <li><strong>Multi-Trial F2P/P2P Flaky-Test Isolation:</strong> Evaluates <code>N</code>-trial verifier matrices with exact 95% Wilson score confidence intervals so non-deterministic gates cannot inflate leaderboard pass rates.</li>
+    <li><strong>Fault-Localization Recall/MRR &amp; <code>$/Resolved</code> Pareto Frontier:</strong> Pairs ranked file/symbol localization with Chen et al. unbiased <code>Pass@k</code>, <code>Pass^k</code> reliability, and expected USD per resolved task.</li>
+  </ul>
+
+  <h2>2. Preserving Chained Exceptions in <code>cloudpipe/cloudpickle#632</code> (Closes #248)</h2>
+  <p>CPython's built-in <code>BaseException.__reduce__</code> drops <code>__cause__</code>, <code>__context__</code>, and <code>__suppress_context__</code> across process boundaries. In <a href="https://github.com/cloudpipe/cloudpickle/pull/632"><code>cloudpipe/cloudpickle#632</code></a>, we added <code>Pickler._exception_reduce</code> (zero-overhead fast path returning <code>NotImplemented</code> for unchained exceptions) returning a 6-tuple with <code>_exception_setstate</code>. Because pickle memoizes the constructed exception before unpickling state, cyclic exception references (<code>e1.__context__ = e2; e2.__context__ = e1</code>) round-trip cleanly, existing state/<code>__notes__</code> are preserved, and restoring <code>__suppress_context__</code> <strong>last</strong> guarantees exact fidelity across <code>raise ... from cause</code>, <code>raise ... from None</code>, and implicit <code>except:</code> chaining (<code>250 passed</code> across protocols).</p>
+</article>
+</body>
+</html>
