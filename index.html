@@ -32,9 +32,9 @@
         <a href="https://faisal37990.github.io/pipeline-diagnostic-studio/" target="_blank" rel="noreferrer" class="btn-secondary">Launch Live Diagnostic Studio</a>
       </div>
       <div class="kpi-grid">
-        <div class="kpi-card"><strong>54+</strong><span>Flagship Open-Source Kits</span></div>
-        <div class="kpi-card"><strong>38 Open PRs</strong><span>Active Upstream OSS Across 31 Tier-1 Repos</span></div>
-        <div class="kpi-card"><strong>55 Live</strong><span>Interactive GitHub Pages Studios</span></div>
+        <div class="kpi-card"><strong>55+</strong><span>Flagship Open-Source Kits</span></div>
+        <div class="kpi-card"><strong>39 Open PRs</strong><span>Active Upstream OSS Across 32 Tier-1 Repos</span></div>
+        <div class="kpi-card"><strong>56 Live</strong><span>Interactive GitHub Pages Studios</span></div>
         <div class="kpi-card"><strong>-35%</strong><span>BigQuery Mart Latency (Google)</span></div>
       </div>
     </div>
@@ -1308,6 +1308,14 @@ WHERE valid_from >= TIMESTAMP_SUB(CURRENT_TIMESTAMP(), INTERVAL 7 DAY)</textarea
           <p>Fixing <code>HighLevelGraph</code> chunk materialization &amp; <code>_meta</code> propagation for GPU <code>map_coordinates</code>, plus Arrow Flight vs JDBC/ODBC throughput and RecordBatch sizing.</p>
           <div class="links">
             <a href="articles/dask-image-cupy-map-coordinates-and-arrow-flight-sql.html">Read Article &rarr;</a>
+          </div>
+        </article>
+        <article class="article-card">
+          <div class="article-meta">LoRA / QLoRA · siphon#1105 · Fine-Tuning</div>
+          <h3>LoRA/QLoRA NF4 VRAM, Double-Quant Merge Drift (<code>lorabench</code>) &amp; THREDDS v5 Disambiguation (<code>siphon#1105</code>)</h3>
+          <p>Exact GQA LoRA/DoRA param budgets, 24 GiB QLoRA NF4 feasibility, rsLoRA rank-collapse guards, and backwards-compatible THREDDS v5 <code>ncssGrid</code>/<code>ncssPoint</code> disambiguation.</p>
+          <div class="links">
+            <a href="articles/lora-qlora-nf4-vram-rslora-and-siphon-thredds.html">Read Article &rarr;</a>
           </div>
         </article>
       </div>

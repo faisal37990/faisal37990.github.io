@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>LoRA/QLoRA NF4 VRAM, Double-Quant Merge Drift &amp; THREDDS v5 Disambiguation (Unidata/siphon#1105) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/Unidata/siphon/pull/1105">PR #1105 (Unidata/siphon)</a> · <a href="https://github.com/faisal37990/llm-finetuning-lora-qlora-vram-bench">Repo (lorabench v1.1.0)</a> · <a href="https://faisal37990.github.io/llm-finetuning-lora-qlora-vram-bench/">Live Studio #56</a></p>
+  <h1>LoRA/QLoRA NF4 VRAM, Double-Quant Merge Drift (<code>lorabench</code>) &amp; THREDDS v5 Disambiguation (<code>Unidata/siphon#1105</code>)</h1>
+  <div class="meta">Faisal Sharif · LLM Fine-Tuning Systems &amp; Scientific Python OSS · December 2026</div>
+
+  <h2>1. Exact LoRA / QLoRA NF4 VRAM, rsLoRA &amp; Double-Quantization Merge Auditing (<code>lorabench v1.1.0</code>)</h2>
+  <p>Our <strong>55th flagship public toolkit</strong>, <a href="https://github.com/faisal37990/llm-finetuning-lora-qlora-vram-bench"><code>llm-finetuning-lora-qlora-vram-bench</code></a> (<a href="https://faisal37990.github.io/llm-finetuning-lora-qlora-vram-bench/">Live Studio #56</a>), audits four silent failure modes in parameter-efficient LLM fine-tuning:</p>
+  <ol>
+    <li><strong>Exact GQA Adapter Budgets (LoRA vs DoRA):</strong> Computes exact trainable parameter counts across Q/K/V/O + SwiGLU FFN projections (e.g., <code>41,943,040</code> params / <code>80.0 MiB</code> BF16 on Llama-3-8B at <code>r=16</code>), plus DoRA magnitude vector overhead.</li>
+    <li><strong>24 GiB GPU Feasibility:</strong> Contrasts Full-FT BF16 (<code>~124 GiB</code>, OOM), LoRA BF16 (<code>~18.4 GiB</code>), and 4-bit NF4 double-quant QLoRA (<code>~7.2 GiB</code>) including AdamW states and activation checkpoints.</li>
+    <li><strong>rsLoRA High-Rank Collapse &amp; LoRA+ Asymmetric LR:</strong> Flags standard <code>alpha / r</code> scaling collapse at <code>r &gt;= 64</code> (recommending <code>alpha / sqrt(r)</code> + <code>16x</code> B-matrix learning rate).</li>
+    <li><strong>Double-Quantization Merge Drift &amp; Multi-Tenant S-LoRA (<code>v1.1.0</code>):</strong> Quantifies transient BF16 dequantize-merge RAM and warns against merging into NF4 and re-quantizing back to NF4, recommending unmerged S-LoRA pools when serving <code>&gt; 4</code> tenants.</li>
+  </ol>
+
+  <h2>2. Preserving Duplicate <code>serviceType</code> Entries in THREDDS v5+ (<code>Unidata/siphon#1105</code>, Closes #932)</h2>
+  <p>In <a href="https://github.com/Unidata/siphon/pull/1105"><code>Unidata/siphon#1105</code></a> (our <strong>32nd active distinct Tier-1 repository</strong>), THREDDS v5+ catalogs routinely expose both <code>ncssGrid</code> (<code>/thredds/ncss/grid/</code>) and <code>ncssPoint</code> (<code>/thredds/ncss/point/</code>) with identical <code>serviceType="NetcdfSubset"</code>. Keying <code>Dataset.access_urls</code> solely by <code>service_type</code> caused <code>ncssPoint</code> to silently overwrite <code>ncssGrid</code> even on CMIP6 gridded datasets.</p>
+  <p>Our backwards-compatible fix collects all <code>(service, url)</code> pairs across compound services and <code>&lt;access&gt;</code> child elements, keeps legacy <code>service_type</code> keys whenever only one distinct service name uses that type, disambiguates colliding services by <code>service.name</code> (<code>ncssGrid</code>, <code>ncssPoint</code>), and records <code>_access_service_types</code> so case-insensitive <code>Dataset.subset()</code> and <code>access_with_service()</code> resolve the right NCSS provider automatically.</p>
+</article>
+</body>
+</html>
