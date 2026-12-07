@@ -1,5 +1,6 @@
-# Faisal Sharif — AI Evaluation & Data Engineering Portfolio
+# faisal37990.github.io
 
-Live site: **https://faisal37990.github.io/**
+Personal engineering portfolio and open-source engineering notes for Faisal Sharif.
 
-Includes flagship open-source repositories (`terminal-bench-evaluator`, `compactbench-kit`, `agentic-llm-eval-suite`, `k8s-harbor-ml-containers`, `gcp-bigquery-elt-pipeline`, `pipeline-diagnostic-studio`) and an interactive browser **5-Axis Rubric & Unbiased Pass@k Eval Lab**.
+- Live site: https://faisal37990.github.io/
+- Featured project: [Pipeline Data & Schema Diagnostic Studio](https://faisal37990.github.io/pipeline-diagnostic-studio/)
