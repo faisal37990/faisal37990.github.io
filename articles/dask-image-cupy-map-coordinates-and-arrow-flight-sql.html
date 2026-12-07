@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CuPy GPU Dispatch in dask-image#449 &amp; Zero-Copy Arrow Flight SQL FinOps (flightbench) — Faisal Sharif</title>
+  <style>
+    :root { --bg:#0b1120; --panel:#111827; --border:#1f2937; --text:#e5e7eb; --muted:#9ca3af; --accent:#38bdf8; }
+    body { margin:0; font-family:Inter,system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.7; }
+    article { max-width:820px; margin:0 auto; padding:40px 22px 72px; }
+    h1 { font-size:2rem; line-height:1.25; margin:0 0 10px; color:#f8fafc; }
+    h2 { margin-top:32px; font-size:1.3rem; color:#f8fafc; border-bottom:1px solid var(--border); padding-bottom:6px; }
+    .meta { color:var(--muted); font-size:.9rem; margin-bottom:28px; }
+    a { color:var(--accent); text-decoration:none; }
+    pre { background:#020617; border:1px solid var(--border); border-radius:10px; padding:14px; overflow:auto; font-size:.84rem; }
+    code { font-family:ui-monospace,Consolas,monospace; }
+  </style>
+</head>
+<body>
+<article>
+  <p><a href="../index.html">&larr; Back to Portfolio</a> · <a href="https://github.com/dask/dask-image/pull/449">PR #449 (dask-image)</a> · <a href="https://github.com/faisal37990/apache-arrow-flight-sql-bench">Repo (flightbench v1.1.0)</a> · <a href="https://faisal37990.github.io/apache-arrow-flight-sql-bench/">Live Studio #55</a></p>
+  <h1>GPU CuPy Dispatch in <code>dask/dask-image#449</code> &amp; Zero-Copy Arrow Flight SQL FinOps (<code>flightbench</code>)</h1>
+  <div class="meta">Faisal Sharif · GPU Scientific Computing &amp; High-Throughput Data Engineering · December 2026</div>
+
+  <h2>1. Unlocking CuPy GPU Execution in <code>dask/dask-image#449</code> (Closes #413)</h2>
+  <p>In <a href="https://github.com/dask/dask-image/pull/449"><code>dask/dask-image#449</code></a> (our <strong>31st active distinct Tier-1 repository</strong>), enabling CuPy in <code>dask_image.ndinterp.map_coordinates</code> uncovered three subtle distributed-GPU pitfalls that would crash silently if only tested on NumPy:</p>
+  <ol>
+    <li><strong><code>HighLevelGraph</code> + <code>concatenate3</code> Chunk Materialization:</strong> The original inner task graph passed raw <code>dask.array.Array</code> slices directly into <code>scipy.ndimage.map_coordinates</code>, relying on SciPy's implicit <code>np.asarray()</code> fallback. <code>cupyx.scipy.ndimage.map_coordinates</code> rejects uncomputed Dask arrays. Wiring <code>HighLevelGraph.from_collections</code> with <code>(da.core.concatenate3, rel_image.__dask_keys__())</code> delivers concrete backend chunks cleanly (and also cuts CPU graph overhead).</li>
+    <li><strong><code>meta=input._meta</code> Propagation:</strong> Passing <code>meta=input._meta</code> through <code>delayed(da.Array)</code>, the inner <code>da.Array</code>, and outer <code>da.map_blocks</code> preserves <code>cupy.ndarray</code> end-to-end.</li>
+    <li><strong>Explicit <code>.get()</code> for Host Slice Bounds:</strong> Converting each coordinate chunk via <code>coordinates.get()</code> avoids implicit GPU-to-NumPy errors while converting local coordinates and reorder indices back via <code>dispatch_asarray(input)</code>.</li>
+  </ol>
+
+  <h2>2. Zero-Copy Apache Arrow Flight SQL vs. JDBC/ODBC (<code>flightbench v1.1.0</code>)</h2>
+  <p>Our 54th flagship kit, <a href="https://github.com/faisal37990/apache-arrow-flight-sql-bench"><code>apache-arrow-flight-sql-bench</code></a> (<a href="https://faisal37990.github.io/apache-arrow-flight-sql-bench/">Live Studio #55</a>), benchmarks why Arrow Flight / BigQuery Storage Read API beats row-oriented JDBC by <strong>15x–17x</strong> and paginated REST JSON by <strong>&gt;40x</strong> on 10M-row pulls, sizes power-of-two <code>RecordBatch</code> payloads safely below gRPC's 4 MiB default limit (<code>16,384</code> rows = 2.0 MiB), models parallel <code>FlightEndpoint</code> straggler skew, and audits Arrow <code>DictionaryArray</code> memory compression.</p>
+</article>
+</body>
+</html>
